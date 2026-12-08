@@ -40,7 +40,32 @@
       return [];
     } };
     new Function("window", "document", "fetch", "location", "localStorage", code)(win, doc, void 0, { search: "", href: "" }, void 0);
-    return win.SimPage;
+    const sim = win.SimPage, dir = window.JB_DATA && window.JB_DATA.place ? window.JB_DATA.dir : null;
+    if (dir) {
+      try {
+        const fit = await (await fetch(`${dir}sim_fit.json`, { cache: "no-store" })).json();
+        for (const [k, v] of Object.entries(fit.params || {})) if (k in sim.P || k === "capPerM2") sim.P[k] = v;
+        if (fit.params && fit.params.capPerM2) sim.P.cap = sim.P.floor * fit.params.capPerM2;
+      } catch (e) {
+      }
+      try {
+        const txt = await (await fetch(`${dir}conditions.csv`, { cache: "no-store" })).text();
+        const lines = txt.replace(/^﻿/, "").split(/\r?\n/).filter(Boolean), head = lines.shift().split(",");
+        const col = (n) => head.indexOf(n);
+        for (const ln of lines) {
+          const c = ln.match(/("([^"]|"")*"|[^,]*)(,|$)/g).map((x) => x.replace(/,$/, "").replace(/^"|"$/g, ""));
+          const st0 = c[col("stage")] || "", st = st0.startsWith("생육촉진기") ? "생육촉진기" : st0, v = c[col("variable")], lo = Number(c[col("target_low")]), hi = Number(c[col("target_high")]);
+          if (!st || !isFinite(lo) || !isFinite(hi)) continue;
+          const t = sim.TARGETS[st] || (sim.TARGETS[st] = { dayT: [20, 23], nightT: [8, 10], dayRh: [65, 75], nightRh: [85, 92] });
+          if (v === "day_temp_c") t.dayT = [lo, hi];
+          else if (v === "night_temp_c") t.nightT = [lo, hi];
+          else if (v === "rh_pct") t.dayRh = [lo, hi];
+          else if (v === "night_rh_pct") t.nightRh = [lo, hi];
+        }
+      } catch (e) {
+      }
+    }
+    return sim;
   }
   async function live(place) {
     if (!window.PrepCore) await addScript("prep_core.js?v=1.0.0");
@@ -50,13 +75,28 @@
     const j = await res.json(), h = j.hourly || {};
     offsetS = Number(j.utc_offset_seconds) || 0;
     const now = clock(), PC = window.PrepCore, issued = PC.stamp(new Date(now.getTime() - 36e5));
-    const rows = (h.time || []).map((t, i) => ({ valid_at: String(t).replace("T", " "), t: h.temperature_2m[i], rh: h.relative_humidity_2m[i], wind: h.wind_speed_10m[i], rain: (h.precipitation[i] || 0) > 0.1 ? 1 : 0, ghi: h.shortwave_radiation[i] }));
+    let lamp = null;
+    try {
+      const lp = await (await fetch(`${window.JB_DATA && window.JB_DATA.dir || ""}lamp_profile.json`, { cache: "no-store" })).json();
+      const ms = Object.keys(lp.by_month || {}).map(Number), mo = now.getMonth() + 1;
+      const d = (m) => Math.min(Math.abs(m - mo), 12 - Math.abs(m - mo));
+      if (ms.length) {
+        const best = ms.sort((a, b) => d(a) - d(b))[0];
+        lamp = lp.by_month[String(best)];
+      }
+    } catch (e) {
+      lamp = null;
+    }
+    const rows = (h.time || []).map((t, i) => {
+      const vt = String(t).replace("T", " "), hr = Number(vt.slice(11, 13)), g = h.shortwave_radiation[i];
+      return { valid_at: vt, t: h.temperature_2m[i], rh: h.relative_humidity_2m[i], wind: h.wind_speed_10m[i], rain: (h.precipitation[i] || 0) > 0.1 ? 1 : 0, ghi: g == null ? g : g + (lamp ? lamp[hr] || 0 : 0) };
+    });
     const hourKey = PC.stamp(now).slice(0, 13), at = (h.time || []).findIndex((t) => String(t).replace("T", " ").slice(0, 13) === hourKey);
     const records = [{ source: "open_meteo", issued_at: issued, rows }];
     if (at >= 0 && h.wind_direction_10m[at] != null) records.push({ source: "kma_nowcast", issued_at: issued, rows: [{ valid_at: rows[at].valid_at, wind_dir: h.wind_direction_10m[at] }] });
     const plan = PC.buildPlan(records, now, await engine(), {
       keepSolar: true,
-      note: `${place.name} (${place.lat}, ${place.lon})의 Open-Meteo 예보를 대시보드와 같은 규칙 · 예측(기본 계수)에 넣어 이 브라우저에서 미리 돌린 결과입니다. 시각은 그 위치의 현지 시각입니다.`,
+      note: `${lamp ? "기록처럼 보광등 열을 더함 (그 달 시각별 평균). " : ""}${place.name} (${place.lat}, ${place.lon})의 Open-Meteo 예보를 대시보드와 같은 규칙 · 예측(기본 계수)에 넣어 이 브라우저에서 미리 돌린 결과입니다. 시각은 그 위치의 현지 시각입니다.`,
       extra: { live: true, place: place.name, source_ko: "Open-Meteo 예보", utc_offset_s: offsetS }
     });
     plan.made_at = PC.stamp(now);

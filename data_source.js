@@ -23,7 +23,8 @@
   const PLACE = { nl: ["네덜란드 베스틀란트", 52, 4.2], es: ["스페인 알메리아", 36.84, -2.46], ca: ["캐나다 리밍턴", 42.05, -82.6], jp: ["일본 시즈오카", 34.98, 138.38], us: ["미국 애리조나 윌콕스", 32.25, -109.83], kr: ["한국 서울", 37.57, 126.98], wur: ["네덜란드 블레이스베이크 (연구 온실)", 52.03, 4.53] };
   const pk = openKey ? openKey.startsWith("country_") ? openKey.slice(8) : "wur" : dummy ? "kr" : null;
   const place = pk ? { name: PLACE[pk][0], lat: PLACE[pk][1], lon: PLACE[pk][2] } : null;
-  root.JB_DATA = { name: openKey ? `open:${openKey}` : dummy ? "dummy" : "record", dir, open: !!openKey, OPEN, place, label: openKey ? OPEN[openKey] : dummy ? "한국 샘플" : "받은 기록" };
+  const CROP = { cucumber_2018: "오이", cherrytomato_2019: "방울토마토", dwarftomato_2024: "왜성 토마토" };
+  root.JB_DATA = { name: openKey ? `open:${openKey}` : dummy ? "dummy" : "record", dir, open: !!openKey, OPEN, place, crop: openKey && CROP[openKey] || "딸기", label: openKey ? OPEN[openKey] : dummy ? "한국 샘플" : "받은 기록" };
   let recP = null;
   root.JB_DATA.hasRecord = () => recP || (recP = realFetch ? realFetch("data/company/runtime/local_summary.json", { method: "HEAD", cache: "no-store" }).then((r) => r.ok).catch(() => false) : Promise.resolve(false));
   root.JB_DATA.set = (name) => {

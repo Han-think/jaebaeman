@@ -64,6 +64,12 @@
     // 난방을 켜는 선(°C, − = 덜 데움) · 냉수를 켜는 선(+ = 덜 식힘). 11/18 밤 사용자: 최적 설정이 기본 (11/19 '절약'에서 이름 바꿈) — 난방 선 −1 °C (두 해 모두 그때보다 샘플 기준, docs/75 §12-14). 0이면 품질 우선(현장 밤 하한 그대로). 맞는 온도를 세는 밴드는 그대로
     sunCutMin: 120,
     // 해 뜨기 전 난방 끊기 — 예보로 몇 분 앞의 해를 보나 (heatTiming)
+    centralOnC: 8,
+    centralOffC: 10,
+    centralKw: 60,
+    centralDayOnC: null,
+    centralDayOffC: null,
+    // 12/9: 가정 하루의 중앙 FCU 켜고 끄기 · 세기 (기본 = 딸기 온실 8 °C 켬 · 10 °C 끔 · 60 kW). 해외 작물 묶음은 sim_fit 에서 그 작물의 밤 목표로
     heaterSetC: -99,
     heaterKw: 80,
     // 기록 없는 열풍기(동당 2대, 연료 5 L/h): 설정 아래로 떨어지면 켜짐 — 기본은 끔, 기록에 맞춘 값이 있으면 켬
@@ -553,13 +559,14 @@
     if (vf.windward) st.windwardMin += dtS / 60;
     return { rh, tCover, cond: cond >= COND_DRIP_GS || dew, qHeat, qCool, ach, draft };
   }
-  function centralScenario(prev, st) {
+  function centralScenario(prev, st, day) {
     let fcu = prev?.fcu || "off";
     const hs = P.heaterSetC > -50 ? Math.max(8, P.heaterSetC + 0.5) : null;
-    const onBelow = hs != null ? hs + 0.1 : 8, offAt = hs != null ? Math.max(9, hs + 0.6) : 10;
+    const dayLine = day && P.centralDayOnC != null;
+    const onBelow = hs != null ? hs + 0.1 : dayLine ? P.centralDayOnC : P.centralOnC, offAt = hs != null ? Math.max(9, hs + 0.6) : dayLine ? P.centralDayOffC : P.centralOffC;
     if (RUN.heatSeason && st.t < onBelow) fcu = "heat";
     else if (st.t > offAt && fcu === "heat") fcu = "off";
-    return { fcu, fcuKw: fcu === "heat" ? hs != null ? P.fcuRecHeatKw : 60 : 0, fog: false, fan: false, ruleFog: true, ruleCool: true };
+    return { fcu, fcuKw: fcu === "heat" ? hs != null ? P.fcuRecHeatKw : P.centralKw : 0, fog: false, fan: false, ruleFog: true, ruleCool: true };
   }
   const COOL = { onOver: 2, offOver: 1, holdMin: 15, maxC: 30 };
   function coolTiming(act, st, out, min, tg, day, why, kw) {
@@ -1003,7 +1010,7 @@
         if (key === "rule") {
           if (OPTS.look && min % LOOK.everyMin === 0) lookAhead(r, min, tg, outAt, (prev, s) => centralScenario(prev, s));
           const was = r.central && r.central.fcu;
-          r.central = centralScenario(r.central, r.st);
+          r.central = centralScenario(r.central, r.st, day);
           if (min > 0 && r.central.fcu === "heat" !== (was === "heat")) r.log.push({ min, text: r.central.fcu === "heat" ? `안 ${fmt(r.st.t, 1)} °C → FCU 온수 켬 (열풍기보다 먼저)` : `안 ${fmt(r.st.t, 1)} °C → FCU 온수 끔` });
         }
         const h0 = r.st.heaterKwh || 0;

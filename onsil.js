@@ -1,5 +1,6 @@
 (function(root) {
   "use strict";
+  const PACK = () => !!(window.JB_DATA && window.JB_DATA.place);
   const clockNow = () => window.PrepPlan && window.PrepPlan.clock ? window.PrepPlan.clock() : /* @__PURE__ */ new Date();
   const DEVICES = [
     { id: "roof", what: "더운 공기·습기를 밖으로 내보냄", no: 1, name: "천창 좌·우", who: "jbm", seats: ["닫힘", "20", "50", "100"] },
@@ -634,7 +635,7 @@
     $("pane-intro").innerHTML = `<div class="stack">
       <div class="promise"><h1 class="lead-title">작물에 맞는 온도는 더 오래, <span>등유는 덜</span></h1>
         <p class="lead-sub">정해진 온실 장치를 기상청 예보와 예측으로 미리 움직입니다 — 천창·커튼·차광·팬은 재배맨이 현장 자리로, 난방·포그는 '언제'를 권장합니다.</p>
-        <div class="proof">${pts ? `<span class="ok">✓ 작물에 맞는 온도 시간 ${esc(pts[0].v)} · 에너지 ${esc(pts[1].range)} (두 해)</span><span class="ok">✓ 추운 밤·새벽엔 창을 열지 않음 · 열풍기 등유 ${esc(pts[2].v)}</span><span class="todo">⋯ 습도: 두 해 모두 차이가 모델 오차 안 — 방향만 봄</span><span class="todo">다음 · 창을 못 열 때 습기 빼기 견주기 (열교환 환기 · 히트펌프 제습)</span>` : ""}<span class="src">비교 = 받은 기록 두 해 (작기A ${S.sb1 ? S.sb1.days : "—"}일 · 작기B ${S.sb ? S.sb.days : "—"}일) · 같은 모델로 기존 운영과 재배맨 · <a href="#more">어느 기간을 왜 →</a></span></div>
+        <div class="proof">${pts ? `<span class="ok">✓ 작물에 맞는 온도 시간 ${esc(pts[0].v)} · 에너지 ${esc(pts[1].range)}${PACK() ? "" : " (두 해)"}</span><span class="ok">✓ 추운 밤·새벽엔 창을 열지 않음 · 열풍기 등유 ${esc(pts[2].v)}</span><span class="todo">⋯ 습도: 두 해 모두 차이가 모델 오차 안 — 방향만 봄</span><span class="todo">다음 · 창을 못 열 때 습기 빼기 견주기 (열교환 환기 · 히트펌프 제습)</span>` : ""}<span class="src">비교 = 받은 기록 두 해 (작기A ${S.sb1 ? S.sb1.days : "—"}일 · 작기B ${S.sb ? S.sb.days : "—"}일) · 같은 모델로 기존 운영과 재배맨 · <a href="#more">어느 기간을 왜 →</a></span></div>
         <a class="play" href="#sim">▶ 하루를 한 번에 보기 — 시뮬레이션</a></div>
       <div class="card hero"><div class="hero-fig wide">${heroSvg(pts)}</div><div class="hero-fig narrow">${heroSvg(pts, true)}</div>
         <div class="hero-cards">${cards}</div>
@@ -661,10 +662,10 @@
         <td>${pctText(v.rh90_h.pct)}<br><span class="muted">${g ? `범위 ${pz(g[0])} ~ ${pz(g[1])}` : `${n0(a.rh90_h)} → ${n0(f.rh90_h)} h`}</span></td>
         <td>${a.cold_night_h} → ${f.cold_night_h} h</td></tr>`;
     };
-    return `<div class="card chart match"><h3>그 재현 위에서 재배맨 전체 제어 — 두 해 <span class="badge">모델 · 같은 모델 안의 비교</span></h3>
-      <p class="note">천창·커튼·차광에 더해, FCU 온수를 켜고 끄는 때와 포그까지 재배맨 규칙으로 돌렸다고 본 계산입니다. 열풍기는 보조 안전장치로 그대로 두었고, 유동팬은 이 모델에서 효과가 계산되지 않아 기록 그대로 두었습니다.</p>
+    return `<div class="card chart match"><h3>그 재현 위에서 재배맨 전체 제어 — ${rows.length > 1 ? "두 해" : "이번 작기"} <span class="badge">모델 · 같은 모델 안의 비교</span></h3>
+      ${PACK() ? `<p class="note">천창 · 커튼 · 차광과 난방(FCU)을 켜고 끄는 때를 재배맨 규칙으로 돌린 계산입니다. 장치 크기는 그 자료에 맞춘 값입니다.</p>` : `<p class="note">천창·커튼·차광에 더해, FCU 온수를 켜고 끄는 때와 포그까지 재배맨 규칙으로 돌렸다고 본 계산입니다. 열풍기는 보조 안전장치로 그대로 두었고, 유동팬은 이 모델에서 효과가 계산되지 않아 기록 그대로 두었습니다.</p>`}
       <table class="mt"><thead><tr><th>작기</th><th>산 에너지<br><span class="muted">FCU 열(온수 · 냉수) ÷ 3 + 열풍기 열 ÷ 0.85 + 전기</span></th><th>비용</th><th>목표 범위 안 시간</th><th>습한 시간 (방향만)</th><th>밤 추운 시간</th></tr></thead><tbody>${rows.map(tr).join("")}</tbody></table>
-      <p class="note"><b>확실한 것</b> 이번 해의 등유 · 비용 · 산 에너지(열풍기 대신 FCU 먼저), 두 해의 목표 온도로 지낸 시간과 30 °C 넘은 시간, 앞 해의 의도보다 추웠던 밤. <b>방향만</b> 습도 — 두 해 모두 줄지만 이번 해는 습도 재현 오차보다 작은 차이입니다. <b>천창</b> 이번 해의 천창 움직임은 그때와 비슷하고(+3 %, 낮 습기 빼기는 바람 반대쪽만 · 따뜻한 밤 환기는 끔), 앞 해는 크게 줄었습니다. 앞 해는 열풍기가 없던 해라(FCU 온수만) 아낄 등유는 없지만, 최적 설정(기본 — 난방을 켜는 선 −1 °C, 설정 38가지 중 더위를 늘리지 않는 것 가운데 돈 대비 맞는 시간이 가장 높음)으로 난방을 아껴 산 에너지와 비용이 조금 줄고, 추웠던 밤과 30 °C 넘은 낮도 그때보다 적습니다. FCU 세기는 기록에 없어 맞춘 값(20 kW, 12 ~ 30)이라 비용은 범위로 봅니다. 앞 해는 과거 예보가 없어 앞보기를 끄고 계산했습니다.</p>${howFold(["A", "B", "E", "D"])}</div>`;
+      ${PACK() ? "" : `<p class="note"><b>확실한 것</b> 이번 해의 등유 · 비용 · 산 에너지(열풍기 대신 FCU 먼저), 두 해의 목표 온도로 지낸 시간과 30 °C 넘은 시간, 앞 해의 의도보다 추웠던 밤. <b>방향만</b> 습도 — 두 해 모두 줄지만 이번 해는 습도 재현 오차보다 작은 차이입니다. <b>천창</b> 이번 해의 천창 움직임은 그때와 비슷하고(+3 %, 낮 습기 빼기는 바람 반대쪽만 · 따뜻한 밤 환기는 끔), 앞 해는 크게 줄었습니다. 앞 해는 열풍기가 없던 해라(FCU 온수만) 아낄 등유는 없지만, 최적 설정(기본 — 난방을 켜는 선 −1 °C, 설정 38가지 중 더위를 늘리지 않는 것 가운데 돈 대비 맞는 시간이 가장 높음)으로 난방을 아껴 산 에너지와 비용이 조금 줄고, 추웠던 밤과 30 °C 넘은 낮도 그때보다 적습니다. FCU 세기는 기록에 없어 맞춘 값(20 kW, 12 ~ 30)이라 비용은 범위로 봅니다. 앞 해는 과거 예보가 없어 앞보기를 끄고 계산했습니다.</p>`}${howFold(["A", "B", "E", "D"])}</div>`;
   }
   function diffCard() {
     const yrs = [[S.sb, "이번 해 (작기B)"], [S.sb1, "앞 해 (작기A)"]].filter(([x]) => x && x.lines && x.lines.rules && x.lines.rules_heat);
@@ -878,7 +879,7 @@
       ${reproCard()}
       <div class="seclabel">그 재현 위에서 제어하면 <span class="muted">— 재배맨 전체 제어, 그때 운영 → 재배맨</span></div>
       <div class="grid3">
-        <div class="tile"><div class="k">① 작물에 맞는 온도로 지낸 시간 (품질 먼저)</div><div class="v good">${pctText((fr.in_band_h / ar.in_band_h - 1) * 100)}</div><div class="ft">${FS.map(([x, n]) => `${n} ${n0(x.lines.actual.in_band_h)} → ${n0(x.lines.rules_full.in_band_h)}시간`).join("<br>")}</div><div class="s">재현 위에서 재배맨 전체 제어 (그때 운영 → 재배맨). 30 °C 넘은 시간도 두 해 모두 줄어듭니다.</div></div>
+        <div class="tile"><div class="k">① 작물에 맞는 온도로 지낸 시간 (품질 먼저)</div><div class="v good">${pctText((fr.in_band_h / ar.in_band_h - 1) * 100)}</div><div class="ft">${FS.map(([x, n]) => `${n} ${n0(x.lines.actual.in_band_h)} → ${n0(x.lines.rules_full.in_band_h)}시간`).join("<br>")}</div><div class="s">재현 위에서 재배맨 전체 제어 (그때 운영 → 재배맨). ${PACK() ? "" : "30 °C 넘은 시간도 두 해 모두 줄어듭니다."}</div></div>
         <div class="tile"><div class="k">② 시스템 효율 — 산 에너지 1 MWh로 맞춘 시간</div><div class="v good">${pctText((fr.in_band_h / bought(fr) / (ar.in_band_h / bought(ar)) - 1) * 100)}</div><div class="ft">${FS.map(([x, n]) => `${n} ${(x.lines.actual.in_band_h / bought(x.lines.actual) * 1e3).toFixed(0)} → ${(x.lines.rules_full.in_band_h / bought(x.lines.rules_full) * 1e3).toFixed(0)}시간/MWh`).join("<br>")}</div><div class="s">범위 안 시간 ÷ 산 에너지 — 덜 쓰고도 더 오래 맞추면 오릅니다.</div></div>
         <div class="tile"><div class="k">③ 산 에너지 · 비용 (그다음)</div><div class="v">${pctText(boughtPct(sb))}</div><div class="ft">${FS.map(([x, n]) => `${n} 산 에너지 ${pctText(boughtPct(x))} · 비용 ${pctText((x.lines.rules_full.won / x.lines.actual.won - 1) * 100)}`).join("<br>")}</div><div class="s">${ar.heater_l ? `이번 해는 열풍기 대신 FCU를 먼저 써 등유 ${n0(ar.heater_l)} → ${n0(fr.heater_l)} L. ` : ""}산 에너지 = FCU 열(온수 · 냉수) ÷ 3 + 열풍기 열 ÷ 0.85 + 전기.</div></div>
       </div>
@@ -886,8 +887,8 @@
       ${diffCard()}
       ${whereCard()}
       ${summerCard()}
-      ${why}
-      ${heatCostCard(sb)}
+      ${PACK() ? "" : why}
+      ${PACK() ? "" : heatCostCard(sb)}
       <div class="card chart"><h3>어디에 썼나 — 갈래별 kWh</h3>
         <div class="legend"><span><i style="background:${COL.hot}"></i>온수 열 (중앙 FCU)</span><span><i style="background:${COL.heater}"></i>열풍기 열</span><span><i style="background:${COL.elec}"></i>전기 (팬·펌프·모터)</span></div>
         ${stackedBars(B)}
@@ -895,14 +896,14 @@
       <div class="card"><h3>어떻게 아끼나</h3><div class="grid4">
         <div class="how"><span class="n">1</span><b>추운 밤엔 창 닫기</b><span class="what">추운 밤·새벽엔 천창을 열지 않음 — 찬 공기·결로를 막고 데운 열을 지킴. 따뜻한 밤에만 조금 엶</span><b class="big">열풍기 열 ${n0(a.heater_heat_kwh)} → ${n0(r.heater_heat_kwh)} kWh · 습한 시간 ${n0(a.rh90_h)} → ${n0(r.rh90_h)} h</b><span class="badge">모델 · 계산됨</span></div>
         <div class="how"><span class="n">2</span><b>커튼으로 열 지키기</b><span class="what">밤엔 위·옆 커튼을 쳐 열을 지키고, 새벽엔 나눠 걷어 찬 공기 충격을 줄임</span><b class="big">밤 추위 ${a.cold_night_h} → ${r.cold_night_h} h</b><span class="badge">모델 · 계산됨</span></div>
-        <div class="how"><span class="n">3</span><b>난방은 FCU 먼저</b><span class="what">비싼 열풍기가 켜지기 전에 온수(FCU)를 먼저 켜고, 따뜻하면 끄도록 '언제'를 알려 줌</span><b class="big">${oilRec() ? `등유 ${pctText(oilRec().pct)} · 비용 ${pctText(oilRec().won)}` : `등유 ${pctText(v.rules_heat.heater_l.pct)} · 비용 ${pctText(v.rules_heat.won.pct)}`}</b><span class="badge assume">${oilRec() ? `열풍기를 쓴 ${oilRec().span}만 · 온수 COP 3 가정` : "모델 · 온수 COP 3 가정"}</span></div>
-        <div class="how"><span class="n">4</span><b>설비를 바꾸면</b><span class="what">인버터 팬·펌프로 전기를, 열풍기(등유) 몫까지 인버터 히트펌프로</span><b class="big">${U ? `전기 ${n0(U.inverter.kwh[0])}~${n0(U.inverter.kwh[1])} kWh ↓ · 비용 ${man(U.heatPump.now)} → ${man(U.heatPump.won[0])}~${man(U.heatPump.won[1])}` : "—"}</b><span class="badge assume">가정 · 설비비 별도</span></div>
+        ${PACK() ? "" : (() => `        <div class="how"><span class="n">3</span><b>난방은 FCU 먼저</b><span class="what">비싼 열풍기가 켜지기 전에 온수(FCU)를 먼저 켜고, 따뜻하면 끄도록 '언제'를 알려 줌</span><b class="big">${oilRec() ? `등유 ${pctText(oilRec().pct)} · 비용 ${pctText(oilRec().won)}` : `등유 ${pctText(v.rules_heat.heater_l.pct)} · 비용 ${pctText(v.rules_heat.won.pct)}`}</b><span class="badge assume">${oilRec() ? `열풍기를 쓴 ${oilRec().span}만 · 온수 COP 3 가정` : "모델 · 온수 COP 3 가정"}</span></div>
+        <div class="how"><span class="n">4</span><b>설비를 바꾸면</b><span class="what">인버터 팬·펌프로 전기를, 열풍기(등유) 몫까지 인버터 히트펌프로</span><b class="big">${U ? `전기 ${n0(U.inverter.kwh[0])}~${n0(U.inverter.kwh[1])} kWh ↓ · 비용 ${man(U.heatPump.now)} → ${man(U.heatPump.won[0])}~${man(U.heatPump.won[1])}` : "—"}</b><span class="badge assume">가정 · 설비비 별도</span></div>`)()}
       </div></div>
-      ${heatSourceCard()}
+      ${PACK() ? "" : heatSourceCard()}
       <div class="card chart"><h3>달별 에너지 (kWh)</h3>
         <div class="legend"><span><i style="background:${COL.actual}"></i>기존 운영</span><span><i style="background:${COL.rules}"></i>재배맨</span></div>
         ${monthBars(sb.monthly, "energy_kwh", "kWh")}</div>
-      <p class="note"><a href="#more">쓴 기간과 이유 →</a> 에너지는 같은 1분 모델 안의 비교입니다. 온수 열은 기록상 온수가 돈 11~2월만 셉니다. 열풍기 9.5 °C·80 kW와 FCU 12 kW는 가정 값. 위 카드들의 등유 · 비용 숫자는 '설정 아래의 열은 모두 등유'라는 가정의 값이고, 기록이 가리키는 범위는 '난방 비용 — 열원을 어떻게 보느냐에 따라' 카드에 있습니다. 비용은 열풍기 = 등유, FCU 온수 = 히트펌프 전기 ÷ COP 3(가정, 2.5~4면 ${(v.rules_heat.won_cop_pct || []).map(pctText).join(" ~ ")}).</p>
+      ${PACK() ? `<p class="note">에너지는 같은 1분 모델 안의 비교입니다. 장치 크기는 그 자료에 맞춘 값이고, 비용은 FCU 온수 = 히트펌프 전기 ÷ COP 3 (가정)입니다.</p>` : `<p class="note"><a href="#more">쓴 기간과 이유 →</a> 에너지는 같은 1분 모델 안의 비교입니다. 온수 열은 기록상 온수가 돈 11~2월만 셉니다. 열풍기 9.5 °C·80 kW와 FCU 12 kW는 가정 값. 위 카드들의 등유 · 비용 숫자는 '설정 아래의 열은 모두 등유'라는 가정의 값이고, 기록이 가리키는 범위는 '난방 비용 — 열원을 어떻게 보느냐에 따라' 카드에 있습니다. 비용은 열풍기 = 등유, FCU 온수 = 히트펌프 전기 ÷ COP 3(가정, 2.5~4면 ${(v.rules_heat.won_cop_pct || []).map(pctText).join(" ~ ")}).</p>`}
     </div>`;
   }
   function matchCard() {
@@ -1045,7 +1046,7 @@
         ${dayChart(R.series, { lo: 40, hi: 100, now, ref: 90, label: "오늘 안 습도 (15분 평균)", lines: [{ get: (s, i) => rhSmooth[i], color: COL.rules, w: 2.2 }] })}
         <p class="note">1분 값은 잔물결이 있어 15분 평균으로 그렸습니다.</p></div>` : "";
     $("pane-climate").innerHTML = `<div class="stack">
-      <div class="head"><h2>온도·습기</h2><p>${sb ? `이번 작기 ${sb.days}일 비교 + 오늘 기상청 예보로 돌린 하루` : "오늘 하루를 1분씩 계산한 온도와 습도"}</p></div>${whatIs("climate")}
+      <div class="head"><h2>온도·습기</h2><p>${sb ? `이번 작기 ${sb.days}일 비교 + 오늘 ${S.plan && S.plan.source_ko || "기상청 예보"}로 돌린 하루` : "오늘 하루를 1분씩 계산한 온도와 습도"}</p></div>${whatIs("climate")}
       <div class="grid3">${tiles}</div>
       ${charts}
       ${humidCard()}
@@ -1582,12 +1583,12 @@
       });
     }, 0);
     $("pane-growth").innerHTML = `<div class="stack">
-      <div class="head"><h2>작물</h2><p>지금 환경이 딸기에 괜찮은지 — 오늘 하루를 기준과 견줍니다</p></div>
+      <div class="head"><h2>작물</h2><p>지금 환경이 ${esc(window.JB_DATA && window.JB_DATA.crop || "딸기")}에 괜찮은지 — 오늘 하루를 기준과 견줍니다</p></div>
       ${todayCrop()}
       ${jh ? `<details class="fold big"><summary>지난 날 판단 — 기록으로 본 날짜별 (환경 · 뿌리 쪽 · 생육 속도)</summary>${whatIs("judge")}${jh}</details>` : ""}
       ${obsCard()}
       ${NO_COMPANY ? photoCard() : ""}
-      ${NO_COMPANY ? "" : `<details class="fold big"><summary>팀의 생육 분석 — ${done} / ${GROWTH.length} 들어옴</summary><div class="grid2">${GROWTH.map(slot).join("")}</div>
+      ${NO_COMPANY || PACK() ? "" : `<details class="fold big"><summary>팀의 생육 분석 — ${done} / ${GROWTH.length} 들어옴</summary><div class="grid2">${GROWTH.map(slot).join("")}</div>
         <p class="note">자료는 현장에 받은 생육 조사와 주간 선별 기록입니다. 분석마다 결론 한 줄과 그래프 하나를 냅니다. 받은 기록에서 나온 값이라 샘플 봅니다.</p></details>`}
     </div>`;
   }
@@ -1955,7 +1956,7 @@
         <div class="card"><h3>이전 화면 · 근거</h3><div class="list">${old.map(([u, t, d]) => `<a href="${u}" target="_blank" rel="noopener"><b>${t}</b><span>${d}</span></a>`).join("")}</div></div>
         <div class="card"><h3>숫자를 읽는 법</h3><div class="list" style="gap:4px">
           <p><span class="badge">모델</span> 같은 1분 온실 모델 안에서 기존 운영과 재배맨을 비교한 값 (받은 기록에 맞춤)</p>
-          <p><span class="badge">예보 + 모델</span> 오늘 기상청 예보를 같은 엔진에 넣어 미리 돌린 값 (공개 기본 계수)</p>
+          <p><span class="badge">예보 + 모델</span> 오늘 ${esc(S.plan && S.plan.source_ko || "기상청 예보")}를 같은 엔진에 넣어 미리 돌린 값 (공개 기본 계수)</p>
           <p><span class="badge assume">가정</span> 설비·설정을 가정한 계산 — 현장 확인 전</p>
           <p class="muted">작기 비교: ${S.sb ? S.sb.days : "—"}일 (샘플 합성 자료) · 예보: ${S.plan ? esc(S.plan.made_at) : "—"}</p>
           <p class="muted">문서: 요구사항 정의서 v3.1 · 전체 설계서(48) · UI 설계서(49) · 온실 제어 요소(50) · 분석 데이터 구성(51)</p>
