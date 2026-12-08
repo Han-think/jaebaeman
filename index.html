@@ -8,12 +8,12 @@
   <link rel="stylesheet" href="site.css?v=1.5.1">
   <link rel="stylesheet" href="theme_dojo.css?v=1.0.4">  
   <script>if (/[?&]theme=off/.test(location.search)) document.documentElement.classList.add("theme-off");</script>
-<style>.s-crops th span{display:block;font-weight:400;font-size:.82em;opacity:.7}.s-crops td.s-go a{display:inline-block;margin:2px 4px 2px 0;padding:6px 10px;border-radius:999px;background:#1f8a4c;color:#fff;text-decoration:none;font-weight:700;white-space:nowrap}</style>
+<style>.s-crops th span{display:block;font-weight:400;font-size:.82em;opacity:.7}.s-crops td.s-go a{display:inline-block;margin:2px 4px 2px 0;padding:6px 10px;border-radius:999px;background:#1f8a4c;color:#fff;text-decoration:none;font-weight:700;white-space:nowrap}</style><style>.s-photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}.s-photos figure{margin:0}.s-photos img{width:100%;height:auto;border-radius:10px;display:block}.s-photos figcaption{font-size:.88em;margin-top:4px}</style>
 </head>
 <body>
   <header class="s-top">
     <a class="s-brand" href="#top">재배맨</a>
-    <nav><a href="#day">하루 보기</a><a href="#why">왜 쓰나</a><a href="#compare">비교</a><a href="#crops">작물</a><a href="#urgent">급할 때</a><a href="#calc">계산법</a><a href="#check">검증</a><a href="#learn">해 보기</a><a href="#app">앱 모습</a></nav><nav class="zb-seg light" aria-label="재배맨 화면"><a href="site.html" title="소개 — 재배맨 전체 안내 (처음 화면)" aria-current="page">소개</a><a href="onsil.html#now" title="운영 웹 — PC · 태블릿에서 보는 관리 화면">운영 웹</a><a href="farm_app.html" title="운영 앱 — 농가가 휴대폰으로 보는 화면">운영 앱</a></nav>
+    <nav><a href="#day">하루 보기</a><a href="#why">왜 쓰나</a><a href="#compare">비교</a><a href="#crops">작물</a><a href="#countries">나라</a><a href="#photos">사진</a><a href="#urgent">급할 때</a><a href="#calc">계산법</a><a href="#check">검증</a><a href="#learn">해 보기</a><a href="#app">앱 모습</a></nav><nav class="zb-seg light" aria-label="재배맨 화면"><a href="site.html" title="소개 — 재배맨 전체 안내 (처음 화면)" aria-current="page">소개</a><a href="onsil.html#now" title="운영 웹 — PC · 태블릿에서 보는 관리 화면">운영 웹</a><a href="farm_app.html" title="운영 앱 — 농가가 휴대폰으로 보는 화면">운영 앱</a></nav>
   </header>
 
   <section class="s-day" id="day" aria-label="온실의 하루 — 스크롤하면 시간이 흐릅니다">
@@ -83,6 +83,36 @@
         </tbody></table></div>
       <p class="s-note">재현 오차 = 모델을 맞출 때 쓰지 않은 날로 잰 값. 목표 범위는 그 온실 재배사가 실제로 운영한 범위(기록의 20 ~ 80 %)라, '같은 범위를 덜 쓰고 지키나'로 읽습니다. 작물마다 좋아지는 것과 나빠지는 것이 다르게 나옵니다. 보광등 열 · 온실 높이는 가정입니다.</p>
       <p class="s-note">자료 출처: Autonomous Greenhouse Challenge 1회(2018, 오이) · 2회(2019, 방울토마토) — CC0, 4회(2024, 왜성 토마토) — CC BY 4.0. Wageningen University &amp; Research, 4TU.ResearchData. 원 자료를 30열 1분 형식으로 바꿔 씀.</p>
+    </section>
+
+    <section id="countries">
+      <h2>나라를 바꿔 보기 — 같은 온실, 그 나라 날씨</h2>
+      <p class="s-lead">같은 견본 온실(1,000 m², 딸기 견본 범위)을 나라마다 2024 ~ 25 겨울 작기(194일)의 실제 날씨에 놓고, 기본 운영과 재배맨을 견줬습니다. 날씨가 달라지면 아끼는 곳과 위험해지는 곳이 달라집니다.</p>
+      <div class="s-tablewrap"><table class="s-table s-crops">
+        <thead><tr><th>나라</th><th>난방 열<br><small>kWh/m²</small></th><th>비용</th><th>목표 범위 안</th><th>추운 밤</th><th>곰팡이 위험</th><th>30 °C 넘음</th><th>열어 보기</th></tr></thead>
+        <tbody>
+          <tr><th>네덜란드 · 베스틀란트</th><td>213 → 62</td><td><b>-71 %</b></td>
+          <td>217 → 702시간</td><td>40 → 6시간</td><td>42 → 157시간</td><td>63 → 5시간</td>
+          <td class="s-go"><a href="onsil.html?data=open:country_nl#now">운영 웹</a> <a href="farm_app.html?data=open:country_nl">앱</a></td></tr><tr><th>스페인 · 알메리아</th><td>106 → 16</td><td><b>-80 %</b></td>
+          <td>510 → 798시간</td><td>4 → 0시간</td><td>209 → 321시간</td><td>19 → 47시간</td>
+          <td class="s-go"><a href="onsil.html?data=open:country_es#now">운영 웹</a> <a href="farm_app.html?data=open:country_es">앱</a></td></tr><tr><th>캐나다 · 리밍턴</th><td>210 → 105</td><td><b>-51 %</b></td>
+          <td>498 → 960시간</td><td>68 → 379시간</td><td>105 → 90시간</td><td>72 → 27시간</td>
+          <td class="s-go"><a href="onsil.html?data=open:country_ca#now">운영 웹</a> <a href="farm_app.html?data=open:country_ca">앱</a></td></tr><tr><th>일본 · 시즈오카</th><td>183 → 36</td><td><b>-79 %</b></td>
+          <td>367 → 957시간</td><td>6 → 22시간</td><td>399 → 311시간</td><td>118 → 36시간</td>
+          <td class="s-go"><a href="onsil.html?data=open:country_jp#now">운영 웹</a> <a href="farm_app.html?data=open:country_jp">앱</a></td></tr><tr><th>미국 · 애리조나 윌콕스</th><td>165 → 31</td><td><b>-74 %</b></td>
+          <td>396 → 978시간</td><td>0 → 10시간</td><td>0 → 0시간</td><td>313 → 245시간</td>
+          <td class="s-go"><a href="onsil.html?data=open:country_us#now">운영 웹</a> <a href="farm_app.html?data=open:country_us">앱</a></td></tr><tr><th>한국 · 서울</th><td>212 → 82</td><td><b>-62 %</b></td>
+          <td>419 → 1,152시간</td><td>15 → 168시간</td><td>74 → 103시간</td><td>73 → 17시간</td>
+          <td class="s-go"><a href="onsil.html?data=open:country_kr#now">운영 웹</a> <a href="farm_app.html?data=open:country_kr">앱</a></td></tr>
+        </tbody></table></div>
+      <p class="s-note">'그때'는 그 나라 온실의 실제 운영이 아니라 같은 기본 운영(난방 19 °C · 합성 규칙)입니다. 기본 운영이 딸기에 넉넉하게 데워서 비용 차가 크게 나오니, 나라끼리의 차이(난방 열 · 추운 밤 · 곰팡이)로 읽어 주세요. 날씨: Open-Meteo 과거 날씨 (CC BY 4.0).</p>
+    </section>
+
+    <section id="photos">
+      <h2>생육 사진 — 사진에서 숫자로</h2>
+      <p class="s-lead">네덜란드 연구 온실이 공개한 왜성 토마토 캐노피 사진(위에서 내려다본 정오 사진)입니다. 재배맨은 사진에서 잎이 덮은 비율을 재고, 잎 면적 지수(LAI = −ln(1 − 덮은 비율) ÷ 0.7)로 바꿔 증산 · 습기 계산에 씁니다.</p>
+      <div class="s-photos"><figure><img src="data/open/photos/canopy_2024_09_02.jpg" alt="왜성 토마토 캐노피 2024-09-02" loading="lazy" width="960" height="540"><figcaption><b>09/02</b> 덮은 비율 7.0 % · LAI 0.1</figcaption></figure><figure><img src="data/open/photos/canopy_2024_09_19.jpg" alt="왜성 토마토 캐노피 2024-09-19" loading="lazy" width="960" height="540"><figcaption><b>09/19</b> 덮은 비율 84.0 % · LAI 2.62</figcaption></figure><figure><img src="data/open/photos/canopy_2024_09_29.jpg" alt="왜성 토마토 캐노피 2024-09-29" loading="lazy" width="960" height="540"><figcaption><b>09/29</b> 덮은 비율 92.2 % · LAI 3.65</figcaption></figure><figure><img src="data/open/photos/canopy_2024_10_09.jpg" alt="왜성 토마토 캐노피 2024-10-09" loading="lazy" width="960" height="540"><figcaption><b>10/09</b> 덮은 비율 62.2 % · LAI 1.39</figcaption></figure><figure><img src="data/open/photos/canopy_2024_10_16.jpg" alt="왜성 토마토 캐노피 2024-10-16" loading="lazy" width="960" height="540"><figcaption><b>10/16</b> 덮은 비율 97.2 % · LAI 5.11</figcaption></figure><figure><img src="data/open/photos/canopy_2024_10_26.jpg" alt="왜성 토마토 캐노피 2024-10-26" loading="lazy" width="960" height="540"><figcaption><b>10/26</b> 덮은 비율 96.1 % · LAI 4.62</figcaption></figure><figure><img src="data/open/photos/canopy_2024_11_05.jpg" alt="왜성 토마토 캐노피 2024-11-05" loading="lazy" width="960" height="540"><figcaption><b>11/05</b> 덮은 비율 79.8 % · LAI 2.28</figcaption></figure></div>
+      <p class="s-note">덮은 비율 = 초록 지수(2G − R − B &gt; 20)로 잰 값이라 빛이 강한 날(10/09)은 낮게 나옵니다. 사진: 4th Autonomous Greenhouse Challenge, Wageningen University &amp; Research (4TU.ResearchData, CC BY 4.0) — 원본을 줄여 씀.</p>
     </section>
     <section id="urgent">
       <h2>급할 때는 이렇게</h2>

@@ -6,7 +6,17 @@
     else pick = root.localStorage.getItem("jb.data");
   } catch (e) {
   }
-  const OPEN = { cucumber_2018: "오이 2018 · 네덜란드 공개 온실", cherrytomato_2019: "방울토마토 2019 · 네덜란드 공개 온실", dwarftomato_2024: "왜성 토마토 2024 · 네덜란드 공개 온실" };
+  const OPEN = {
+    cucumber_2018: "오이 2018 · 네덜란드 공개 온실",
+    cherrytomato_2019: "방울토마토 2019 · 네덜란드 공개 온실",
+    dwarftomato_2024: "왜성 토마토 2024 · 네덜란드 공개 온실",
+    country_nl: "네덜란드 날씨 · 같은 견본 온실",
+    country_es: "스페인 날씨 · 같은 견본 온실",
+    country_ca: "캐나다 날씨 · 같은 견본 온실",
+    country_jp: "일본 날씨 · 같은 견본 온실",
+    country_us: "미국 애리조나 날씨 · 같은 견본 온실",
+    country_kr: "한국 서울 날씨 · 같은 견본 온실"
+  };
   const openKey = pick && pick.startsWith("open:") && OPEN[pick.slice(5)] ? pick.slice(5) : null;
   const dummy = !openKey && pick !== "record", dir = openKey ? `data/open/${openKey}/` : dummy ? "data/dummy/" : "data/company/";
   const realFetch = typeof root.fetch === "function" ? root.fetch.bind(root) : null;

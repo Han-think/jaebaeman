@@ -1,0 +1,20 @@
+{
+ "schema": "jaebaeman.sim_fit.country.v1",
+ "source": "견본 온실 1,000 m² (같은 온실을 나라마다) — 견본 값 + 바닥 비례 설비",
+ "params": {
+  "transpDay": 0.00005,
+  "vaporCap": 10,
+  "transpVpdPow": 0.5,
+  "transpVpdRef": 3,
+  "coverCondMh": 60,
+  "maxVentAch": 15,
+  "floor": 1000,
+  "volume": 4500,
+  "coverArea": 1400,
+  "capPerM2": 100,
+  "fcuHeatKw": 119,
+  "fcuCoolKw": 79,
+  "fcuRecHeatKw": 60,
+  "fcuRecCoolKw": 60
+ }
+}
