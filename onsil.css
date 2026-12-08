@@ -4472,3 +4472,30 @@ body[data-merged="1"] .nowhead {
     order: 3;
   }
 }
+.flowpic {
+  aspect-ratio: 128 / 60;
+  height: auto;
+}
+.picwrap:not(.merged) {
+  aspect-ratio: 128 / 60;
+}
+.picwrap:not(.merged) > .pic {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+}
+@media (max-width: 900px) {
+  .nowhead:empty {
+    display: block;
+    visibility: hidden;
+    min-height: 40px;
+  }
+}
+.daypick {
+  min-width: 5.6em;
+  min-height: 32px;
+}
+.daychip {
+  min-height: 32px;
+}
