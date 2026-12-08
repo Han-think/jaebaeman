@@ -50,7 +50,7 @@
       brief(null, []);
       return;
     }
-    const now = /* @__PURE__ */ new Date(), s = plan.summary || {};
+    const now = window.PrepPlan.clock(), s = plan.summary || {};
     sum.innerHTML = `오늘 밤 바깥 최저 <strong>${fmt(s.tonight_outside_min_c, 1)} °C</strong> (${esc(s.tonight_outside_min_at || "—")}쯤)${s.frost_risk ? ' · <b class="warn">서리 위험</b>' : ""} · 습한 시간 ${fmt(s.tonight_wet_min)}분${s.rain_hours ? ` · 비 ${fmt(s.rain_hours)}시간` : ""}${s.wind_max_m_s >= 8 ? ` · <b class="warn">강풍 ${fmt(s.wind_max_m_s, 1)} m/s</b>` : ""}`;
     const acked = new Set(store.list(ACK_KEY));
     const { next } = PP.split(plan, now);
@@ -69,7 +69,7 @@
     bell.hidden = !canNotify() || Notification.permission === "denied";
     bell.textContent = store.get(NOTIFY_KEY) === "1" && Notification.permission === "granted" ? "알림 켜짐 · 끄기" : "시각 10분 전에 알림 받기";
     const age = PP.ageHours(plan, now);
-    foot.textContent = `${PP.hhmm(plan.made_at)} 기상청 예보로 만듦${age > 3 ? ` (${fmt(age)}시간 전 — 늦은 예보)` : ""} · 예보가 틀리면 준비도 달라집니다 · '확인'은 이 휴대폰에만 저장` + (canNotify() ? " · 알림은 이 화면이 열려 있을 때만" : "");
+    foot.textContent = `${PP.hhmm(plan.made_at)} ${plan.source_ko || "기상청 예보"}로 만듦${plan.place ? ` · ${plan.place} 현지 시각` : ""}${age > 3 ? ` (${fmt(age)}시간 전 — 늦은 예보)` : ""} · 예보가 틀리면 준비도 달라집니다 · '확인'은 이 휴대폰에만 저장` + (canNotify() ? " · 알림은 이 화면이 열려 있을 때만" : "");
   }
   function brief(s, todo) {
     const night = $("fa-brief-night"), nxt = $("fa-brief-next");
@@ -103,7 +103,7 @@
   }
   function checkNotify() {
     if (!plan || !canNotify() || store.get(NOTIFY_KEY) !== "1" || Notification.permission !== "granted") return;
-    const now = /* @__PURE__ */ new Date(), sent = new Set(store.list(SENT_KEY)), acked = new Set(store.list(ACK_KEY));
+    const now = window.PrepPlan.clock(), sent = new Set(store.list(SENT_KEY)), acked = new Set(store.list(ACK_KEY));
     for (const it of window.PrepPlan.split(plan, now).next) {
       const key = keyOf(it), lead = it.when - now;
       if (lead > NOTIFY_LEAD_MIN * 6e4 || sent.has(key) || acked.has(key)) continue;
@@ -115,6 +115,10 @@
   async function refresh() {
     if (!window.PrepPlan) return;
     plan = await window.PrepPlan.load(true);
+    {
+      const src = document.getElementById("fa-prep-src");
+      if (src && plan && plan.source_ko) src.textContent = plan.place ? `${plan.source_ko} · ${plan.place}` : plan.source_ko;
+    }
     render();
     checkNotify();
   }

@@ -1,5 +1,6 @@
 (function(root) {
   "use strict";
+  const clockNow = () => window.PrepPlan && window.PrepPlan.clock ? window.PrepPlan.clock() : /* @__PURE__ */ new Date();
   const DEVICES = [
     { id: "roof", what: "더운 공기·습기를 밖으로 내보냄", no: 1, name: "천창 좌·우", who: "jbm", seats: ["닫힘", "20", "50", "100"] },
     { id: "curtain", what: "밤에 열이 새지 않게 덮음", no: 2, name: "보온커튼", who: "jbm", seats: ["쳐짐", "틈", "반", "걷힘"] },
@@ -1787,7 +1788,7 @@
       box.innerHTML = '<div class="stack"><div class="head"><h2>지금</h2><p>금일 예보 시간표가 아직 없습니다 — 예보 모으기가 한 번 돌면 생깁니다.</p></div></div>';
       return;
     }
-    const R = T.runs.rule, series = R.series, n = /* @__PURE__ */ new Date(), min = Math.min(series.length - 1, fused ? Math.max(0, S.min) : n.getHours() * 60 + n.getMinutes());
+    const R = T.runs.rule, series = R.series, n = clockNow(), min = Math.min(series.length - 1, fused ? Math.max(0, S.min) : n.getHours() * 60 + n.getMinutes());
     const today = !fused || S.dayMode === "today";
     const s = series[min], st = deviceStates(s, T.ctx), b = s.band || { t: [0, 0], rh: [0, 90] }, o = s.out || {};
     const sm = summaryOf(s, st, R.log);
@@ -1909,7 +1910,7 @@
       return;
     }
     const sm = plan.summary || {};
-    const nowD = /* @__PURE__ */ new Date();
+    const nowD = clockNow();
     const chip = (k, v) => `<div class="tile"><div class="k">${k}</div><div class="v">${v}</div></div>`;
     let last = "";
     const rows = (plan.items || []).map((it) => {
@@ -1920,7 +1921,7 @@
       return `${head}<div class="item${past ? " past" : ""}"><span class="tm">${esc(pp.hhmm(it.at))}</span><span class="ic">${k.icon}</span><div class="what"><b>${esc(it.text)}</b>${it.why ? `<span>${esc(it.why)}</span>` : ""}</div></div>`;
     }).join("");
     $("pane-prep").innerHTML = `<div class="stack">
-      <div class="head"><h2>대비</h2><p>기상청 예보를 같은 규칙·예측에 미리 넣어 돌린 오늘 밤·내일 할 일 · ${esc(plan.made_at)} 기준</p><span class="badge">예보 + 모델</span></div>${whatIs("prep")}
+      <div class="head"><h2>대비</h2><p>${esc(plan.source_ko || "기상청 예보")}를 같은 규칙·예측에 미리 넣어 돌린 오늘 밤·내일 할 일 · ${esc(plan.made_at)} 기준${plan.place ? ` · ${esc(plan.place)} 현지 시각` : ""}</p><span class="badge">예보 + 모델</span></div>${whatIs("prep")}
       <div class="grid4">${chip("오늘 밤 바깥 최저", `${sm.tonight_outside_min_c ?? "—"} °C`)}${chip("실내 최저 (재배맨대로)", `${sm.tonight_inside_min_c ?? "—"} °C`)}${chip("습한 시간", `${sm.tonight_wet_min ?? "—"}분`)}${chip("비 (앞으로 두 날)", `${sm.rain_hours ?? "—"}시간`)}</div>
       <div class="card"><h3>할 일 시간표</h3><div class="timeline">${rows || '<p class="muted">할 일 없음</p>'}</div>
         <p class="note">예보가 틀리면 준비도 틀립니다 — 예보를 몇 시간 앞까지 믿을지는 11/12 첫 추세, 11/19 판정. 온수·열풍기 켜는 온도는 현장 확인 전 가정입니다.</p></div>
@@ -2221,7 +2222,7 @@
   const needAppr = (c) => S.apprOn && c.dev.startsWith("roof") && c.to >= 100 && c.to > c.from;
   const APPR_WAIT_MIN = 10;
   const todayStr = () => {
-    const n = /* @__PURE__ */ new Date();
+    const n = clockNow();
     return `${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, "0")}-${String(n.getDate()).padStart(2, "0")}`;
   };
   const dayInfo = () => S.dayMode === "date" && S.pickedDate ? { kind: "date", date: S.pickedDate } : S.dayMode === "special" ? { kind: "special", name: S.scName || "연습 상황" } : { kind: "today", date: todayStr() };
@@ -2871,7 +2872,7 @@
     let sc = plan && (plan.scenarios || []).find((x) => x.id === "forecast_today");
     const noForecast = !sc && sim && sim.SCENARIOS;
     if (noForecast) sc = sim.SCENARIOS.find((x) => x.id === "winter_clear");
-    const now = /* @__PURE__ */ new Date();
+    const now = clockNow();
     S.min = now.getHours() * 60 + now.getMinutes();
     if (sim && sc) {
       try {
@@ -2927,14 +2928,14 @@
       requestAnimationFrame(loop);
       S.live = setInterval(() => {
         if (S.real && !S.timer && S.runs && document.body.dataset.tab === "devices") {
-          const n = /* @__PURE__ */ new Date();
+          const n = clockNow();
           S.min = n.getHours() * 60 + n.getMinutes();
           renderDevices();
         }
       }, 3e4);
       const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
       S.real = day === today;
-      S.dayLabel = noForecast ? "연습 하루 (겨울 맑은 날) · 예보가 연결되면 오늘 날씨로 바뀝니다" : S.real ? `오늘 ${dateTag(day)} · 기상청 예보로 돌린 하루` : `${day} 예보 (금일 것 아님 — 예보 모으기 확인)`;
+      S.dayLabel = noForecast ? "연습 하루 (겨울 맑은 날) · 예보가 연결되면 오늘 날씨로 바뀝니다" : S.real ? `오늘 ${dateTag(day)} · ${plan && plan.source_ko || "기상청 예보"}로 돌린 하루${plan && plan.place ? ` (${plan.place} 현지 시각)` : ""}` : `${day} 예보 (금일 것 아님 — 예보 모으기 확인)`;
       $("on-day").textContent = S.dayLabel;
     } else {
       $("on-day").textContent = "금일 예보 시간표 없음";
@@ -3079,7 +3080,7 @@
     if (e.target.closest('[data-daymode="today"]') && S.runs) {
       stopPlay();
       useRun(S.today.sc, S.today.items);
-      const n = /* @__PURE__ */ new Date();
+      const n = clockNow();
       S.min = n.getHours() * 60 + n.getMinutes();
       S.real = !S.today.practice;
       setDayMode("today");
@@ -3125,7 +3126,7 @@
       stopPlay();
       const v = step.getAttribute("data-step");
       if (v === "now") {
-        const n = /* @__PURE__ */ new Date();
+        const n = clockNow();
         S.min = n.getHours() * 60 + n.getMinutes();
         S.real = true;
       } else {

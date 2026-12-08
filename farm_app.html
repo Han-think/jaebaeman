@@ -14,20 +14,20 @@
   <link rel="stylesheet" href="farm_app.css?v=1.17.4">
   <link rel="stylesheet" href="theme_dojo.css?v=1.0.4">  
   <script>if (/[?&]theme=off/.test(location.search)) document.documentElement.classList.add("theme-off");</script>
-  <script src="data_source.js?v=1.1.0" defer></script>
+  <script src="data_source.js?v=1.2.0" defer></script>
   <script src="central_api.js?v=0.0.9" defer></script>
   <script src="ml_core.js?v=1.1.0" defer></script>
   <script src="scene.js?v=1.0.1" defer></script>
   <script src="farm_app.js?v=1.7.2" defer></script>
-  <script src="prep_plan.js?v=1.0.0" defer></script>
-  <script src="farm_app_prep.js?v=1.0.2" defer></script>
-  <script src="farm_app_judge.js?v=1.2.1" defer></script>
+  <script src="prep_plan.js?v=1.1.0" defer></script>
+  <script src="farm_app_prep.js?v=1.1.1" defer></script>
+  <script src="farm_app_judge.js?v=1.3.0" defer></script>
   <script src="growth_eval.js?v=1.0.0" defer></script>
   <script src="farm_app_grow.js?v=1.2.0" defer></script>
   <script src="farm_app_flow.js?v=1.2.1" defer></script>
 </head>
 <body data-mode="demo" class="farm fa">
-<div class="zb-bar"><a class="zb-brand" href="site.html">재배맨</a><nav class="zb-seg" aria-label="재배맨 화면"><a href="site.html" title="소개 — 재배맨 전체 안내 (처음 화면)">소개</a><a href="onsil.html#now" title="운영 웹 — PC · 태블릿에서 보는 관리 화면">운영 웹</a><a href="farm_app.html" title="운영 앱 — 농가가 휴대폰으로 보는 화면" aria-current="page">운영 앱</a></nav><small>농가가 휴대폰으로 보는 화면 — 한국 샘플로 하루를 재생</small></div>
+<div class="zb-bar"><a class="zb-brand" href="site.html">재배맨</a><nav class="zb-seg" aria-label="재배맨 화면"><a href="site.html" title="소개 — 재배맨 전체 안내 (처음 화면)">소개</a><a href="onsil.html#now" title="운영 웹 — PC · 태블릿에서 보는 관리 화면">운영 웹</a><a href="farm_app.html" title="운영 앱 — 농가가 휴대폰으로 보는 화면" aria-current="page">운영 앱</a></nav><small>농가가 휴대폰으로 보는 화면 — 고른 자료로 하루를 재생 (머리글 ▾로 바꿈)</small></div>
 <div class="farm-shell">
   <aside class="farm-side">
     <div class="farm-brand"><span class="farm-brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22V12"/><path d="M12 12c-4 0-7-3-7-7 4 0 7 3 7 7z"/><path d="M12 12c4 0 7-3 7-7-4 0-7 3-7 7z"/></svg></span><span><strong>재배맨</strong><small>농가 앱</small></span></div>
@@ -100,7 +100,7 @@
     </section>
 
     <section class="fa-card fa-prep" id="fa-prep-card" aria-labelledby="fa-prep-h">
-      <h2 id="fa-prep-h">오늘 밤 준비 <small>기상청 예보</small></h2>
+      <h2 id="fa-prep-h">오늘 밤 준비 <small id="fa-prep-src">기상청 예보</small></h2>
       <p class="fa-prep-sum" id="fa-prep-sum">예보를 불러오는 중…</p>
       <p class="fa-prep-soon" id="fa-prep-soon" role="status" hidden></p>
       <ol class="fa-prep-list" id="fa-prep-list"></ol>
@@ -127,7 +127,7 @@
   <div class="fa-view" id="view-past" role="tabpanel" aria-labelledby="tab-past" hidden>
     <section class="fa-card" aria-labelledby="fa-past-h">
       <h2 id="fa-past-h">지난 날 보기</h2>
-      <p class="fa-muted">받은 기록에서 날짜를 고르면 그날을 지금처럼 틀어 봅니다.</p>
+      <p class="fa-muted">고른 자료에서 날짜를 고르면 그날을 지금처럼 틀어 봅니다.</p>
       <div id="fa-demo" class="fa-form">
         <div class="fa-ymd" role="group" aria-label="기록 날짜">
           <label>년 <select id="fa-y"></select></label>

@@ -20,22 +20,74 @@
     fan: { icon: "✣", label: "유동팬" }
   };
   let cached = null;
+  let offsetS = null;
+  const clock = () => offsetS == null ? /* @__PURE__ */ new Date() : new Date(Date.now() + (offsetS + (/* @__PURE__ */ new Date()).getTimezoneOffset() * 60) * 1e3);
+  const addScript = (src) => new Promise((ok, no) => {
+    const el = document.createElement("script");
+    el.src = src;
+    el.onload = ok;
+    el.onerror = no;
+    document.head.appendChild(el);
+  });
+  async function engine() {
+    const code = await (await fetch("sim.js?v=prep", { cache: "force-cache" })).text();
+    const win = {}, doc = { addEventListener() {
+    }, getElementById() {
+      return null;
+    }, querySelector() {
+      return null;
+    }, querySelectorAll() {
+      return [];
+    } };
+    new Function("window", "document", "fetch", "location", "localStorage", code)(win, doc, void 0, { search: "", href: "" }, void 0);
+    return win.SimPage;
+  }
+  async function live(place) {
+    if (!window.PrepCore) await addScript("prep_core.js?v=1.0.0");
+    const q = `latitude=${place.lat}&longitude=${place.lon}&hourly=temperature_2m,relative_humidity_2m,precipitation,wind_speed_10m,wind_direction_10m,shortwave_radiation&wind_speed_unit=ms&timezone=auto&past_days=1&forecast_days=3`;
+    const res = await fetch(`https://api.open-meteo.com/v1/forecast?${q}`);
+    if (!res.ok) throw new Error(String(res.status));
+    const j = await res.json(), h = j.hourly || {};
+    offsetS = Number(j.utc_offset_seconds) || 0;
+    const now = clock(), PC = window.PrepCore, issued = PC.stamp(new Date(now.getTime() - 36e5));
+    const rows = (h.time || []).map((t, i) => ({ valid_at: String(t).replace("T", " "), t: h.temperature_2m[i], rh: h.relative_humidity_2m[i], wind: h.wind_speed_10m[i], rain: (h.precipitation[i] || 0) > 0.1 ? 1 : 0, ghi: h.shortwave_radiation[i] }));
+    const hourKey = PC.stamp(now).slice(0, 13), at = (h.time || []).findIndex((t) => String(t).replace("T", " ").slice(0, 13) === hourKey);
+    const records = [{ source: "open_meteo", issued_at: issued, rows }];
+    if (at >= 0 && h.wind_direction_10m[at] != null) records.push({ source: "kma_nowcast", issued_at: issued, rows: [{ valid_at: rows[at].valid_at, wind_dir: h.wind_direction_10m[at] }] });
+    const plan = PC.buildPlan(records, now, await engine(), {
+      keepSolar: true,
+      note: `${place.name} (${place.lat}, ${place.lon})의 Open-Meteo 예보를 대시보드와 같은 규칙 · 예측(기본 계수)에 넣어 이 브라우저에서 미리 돌린 결과입니다. 시각은 그 위치의 현지 시각입니다.`,
+      extra: { live: true, place: place.name, source_ko: "Open-Meteo 예보", utc_offset_s: offsetS }
+    });
+    plan.made_at = PC.stamp(now);
+    plan.sources = { "Open-Meteo 예보": issued };
+    return plan;
+  }
   async function load(force) {
     if (cached && !force) return cached;
+    let plan = null;
     try {
       const res = await fetch(`${URL}?t=${Date.now()}`, { cache: "no-store" });
       if (!res.ok) throw new Error(String(res.status));
-      const plan = await res.json();
-      if (!plan || plan.schema !== SCHEMA || !Array.isArray(plan.items)) throw new Error("schema");
-      for (const it of plan.items) it.when = parse(it.at);
-      cached = plan;
-      return plan;
+      plan = await res.json();
     } catch (e) {
-      return null;
+      const place = window.JB_DATA && window.JB_DATA.place;
+      if (cached && cached.live) return cached;
+      if (place) {
+        try {
+          plan = await live(place);
+        } catch (e2) {
+          plan = null;
+        }
+      }
     }
+    if (!plan || plan.schema !== SCHEMA || !Array.isArray(plan.items)) return null;
+    for (const it of plan.items) it.when = parse(it.at);
+    cached = plan;
+    return plan;
   }
-  const ageHours = (plan, now = /* @__PURE__ */ new Date()) => (now - parse(plan.made_at)) / 36e5;
-  function split(plan, now = /* @__PURE__ */ new Date()) {
+  const ageHours = (plan, now = clock()) => (now - parse(plan.made_at)) / 36e5;
+  function split(plan, now = clock()) {
     const edge = now.getTime() - 10 * 6e4;
     const past = [], next = [];
     for (const it of plan.items) (it.when.getTime() < edge ? past : next).push(it);
@@ -90,5 +142,5 @@
       timers.get(box).push(setInterval(pull, c.refresh * 1e3));
     });
   }
-  window.PrepPlan = { URL, SCHEMA, KIND, load, parse, hhmm, ageHours, split, cameras, mountCamera };
+  window.PrepPlan = { URL, SCHEMA, KIND, load, clock, parse, hhmm, ageHours, split, cameras, mountCamera };
 })();
