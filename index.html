@@ -8,11 +8,12 @@
   <link rel="stylesheet" href="site.css?v=1.5.1">
   <link rel="stylesheet" href="theme_dojo.css?v=1.0.4">  
   <script>if (/[?&]theme=off/.test(location.search)) document.documentElement.classList.add("theme-off");</script>
+<style>.s-crops th span{display:block;font-weight:400;font-size:.82em;opacity:.7}.s-crops td.s-go a{display:inline-block;margin:2px 4px 2px 0;padding:6px 10px;border-radius:999px;background:#1f8a4c;color:#fff;text-decoration:none;font-weight:700;white-space:nowrap}</style>
 </head>
 <body>
   <header class="s-top">
     <a class="s-brand" href="#top">재배맨</a>
-    <nav><a href="#day">하루 보기</a><a href="#why">왜 쓰나</a><a href="#compare">비교</a><a href="#urgent">급할 때</a><a href="#calc">계산법</a><a href="#check">검증</a><a href="#learn">해 보기</a><a href="#app">앱 모습</a></nav><nav class="zb-seg light" aria-label="재배맨 화면"><a href="site.html" title="소개 — 재배맨 전체 안내 (처음 화면)" aria-current="page">소개</a><a href="onsil.html#now" title="운영 웹 — PC · 태블릿에서 보는 관리 화면">운영 웹</a><a href="farm_app.html" title="운영 앱 — 농가가 휴대폰으로 보는 화면">운영 앱</a></nav>
+    <nav><a href="#day">하루 보기</a><a href="#why">왜 쓰나</a><a href="#compare">비교</a><a href="#crops">작물</a><a href="#urgent">급할 때</a><a href="#calc">계산법</a><a href="#check">검증</a><a href="#learn">해 보기</a><a href="#app">앱 모습</a></nav><nav class="zb-seg light" aria-label="재배맨 화면"><a href="site.html" title="소개 — 재배맨 전체 안내 (처음 화면)" aria-current="page">소개</a><a href="onsil.html#now" title="운영 웹 — PC · 태블릿에서 보는 관리 화면">운영 웹</a><a href="farm_app.html" title="운영 앱 — 농가가 휴대폰으로 보는 화면">운영 앱</a></nav>
   </header>
 
   <section class="s-day" id="day" aria-label="온실의 하루 — 스크롤하면 시간이 흐릅니다">
@@ -60,6 +61,28 @@
           <tr><th>천창 움직임</th><td>-83 %</td></tr>
         </tbody></table></div>
       <p class="s-note">같은 모델 안의 비교이고, 곰팡이 · 습도는 크기보다 방향으로 읽습니다. 실제 온실에 쓰려면 그 온실의 기록으로 먼저 재현해야 합니다.</p>
+    </section>
+
+    <section id="crops">
+      <h2>작물을 바꿔 보기 — 해외 공개 온실 기록</h2>
+      <p class="s-lead">네덜란드 연구 온실이 공개한 실제 기록(5분 간격)으로 작물마다 1분 모델을 먼저 맞춘 뒤, 같은 날씨에서 재배맨 규칙으로 다시 돌렸습니다. 단추를 누르면 그 작물의 기록으로 운영 웹 · 앱이 열립니다.</p>
+      <div class="s-tablewrap"><table class="s-table s-crops">
+        <thead><tr><th>작물</th><th>재현 오차<br><small>온도 · 습도</small></th><th>목표 범위 안</th><th>비용</th><th>추운 밤</th><th>30 °C 넘음</th><th>곰팡이 위험</th><th>열어 보기</th></tr></thead>
+        <tbody>
+          <tr><th>오이<span>2018 가을 · 109일</span></th><td>±2.7 °C · ±7.6 %p</td>
+          <td>920 → 919시간</td><td><b>-40 %</b></td>
+          <td>248 → 199시간</td><td>67 → 94시간</td><td>390 → 351시간</td>
+          <td class="s-go"><a href="onsil.html?data=open:cucumber_2018#now">운영 웹</a> <a href="farm_app.html?data=open:cucumber_2018">앱</a></td></tr><tr><th>방울토마토<span>2019 ~ 20 겨울 · 봄 · 163일</span></th><td>±2.6 °C · ±12.9 %p</td>
+          <td>979 → 999시간</td><td><b>-13 %</b></td>
+          <td>160 → 17시간</td><td>190 → 12시간</td><td>861 → 892시간</td>
+          <td class="s-go"><a href="onsil.html?data=open:cherrytomato_2019#now">운영 웹</a> <a href="farm_app.html?data=open:cherrytomato_2019">앱</a></td></tr><tr><th>왜성 토마토<span>2024 가을 · 73일</span></th><td>±1.4 °C · ±6 %p</td>
+          <td>690 → 1,018시간</td><td><b>+3 %</b></td>
+          <td>46 → 61시간</td><td>3 → 7시간</td><td>122 → 60시간</td>
+          <td class="s-go"><a href="onsil.html?data=open:dwarftomato_2024#now">운영 웹</a> <a href="farm_app.html?data=open:dwarftomato_2024">앱</a></td></tr>
+          <tr><th>딸기<span>견본 (합성 1년)</span></th><td>—</td><td colspan="5">위 '왜 쓰나' · '비교'의 견본 숫자</td><td class="s-go"><a href="onsil.html?data=dummy#now">운영 웹</a> <a href="farm_app.html?data=dummy">앱</a></td></tr>
+        </tbody></table></div>
+      <p class="s-note">재현 오차 = 모델을 맞출 때 쓰지 않은 날로 잰 값. 목표 범위는 그 온실 재배사가 실제로 운영한 범위(기록의 20 ~ 80 %)라, '같은 범위를 덜 쓰고 지키나'로 읽습니다. 작물마다 좋아지는 것과 나빠지는 것이 다르게 나옵니다. 보광등 열 · 온실 높이는 가정입니다.</p>
+      <p class="s-note">자료 출처: Autonomous Greenhouse Challenge 1회(2018, 오이) · 2회(2019, 방울토마토) — CC0, 4회(2024, 왜성 토마토) — CC BY 4.0. Wageningen University &amp; Research, 4TU.ResearchData. 원 자료를 30열 1분 형식으로 바꿔 씀.</p>
     </section>
     <section id="urgent">
       <h2>급할 때는 이렇게</h2>

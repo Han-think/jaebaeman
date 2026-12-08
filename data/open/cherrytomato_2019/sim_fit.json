@@ -1,0 +1,26 @@
+{
+ "schema": "jaebaeman.sim_fit.open.v1",
+ "source": "해외 공개 온실 자료 cherrytomato_2019 (WUR Autonomous Greenhouse Challenge) — 재배사 운영 구획에 맞춘 값",
+ "days": 41,
+ "params": {
+  "floor": 96,
+  "volume": 528,
+  "coverArea": 124.80000000000001,
+  "fcuRecCoolKw": 0,
+  "cap": 9600,
+  "uGlass": 0.009,
+  "curtainFactor": 0.5,
+  "solarGain": 0.35,
+  "leakAch": 0.1,
+  "maxVentAch": 10,
+  "fcuRecHeatKw": 6,
+  "transpDay": 0.0001,
+  "transpNight": 0.03,
+  "vaporCap": 40,
+  "transpVpdPow": 0,
+  "coverCondMh": 15,
+  "fcuCoolKw": 0,
+  "fogGs": 0,
+  "fcuHeatKw": 11
+ }
+}

@@ -1,0 +1,146 @@
+{
+ "schema": "jaebaeman.fit_open.v1",
+ "key": "cherrytomato_2019",
+ "made_at": "2026-12-08T11:29",
+ "geometry": {
+  "floor_m2": 96,
+  "height_m": 5.5,
+  "cover_ratio": 1.3,
+  "note": "바닥은 공개 자료 설명(96 m² 구획), 높이 · 피복 비율은 가정"
+ },
+ "fit_days": 41,
+ "every": 4,
+ "start": {
+  "t_bias": -1.1,
+  "t_rmse": 2.6,
+  "rh_bias": -8.5,
+  "rh_rmse": 16.2,
+  "vapor_bias": -2.92,
+  "night_rh_bias": 2.4,
+  "night_vapor_bias": 0.36,
+  "roof_open_rh_bias": -7.8,
+  "roof_open_vapor_bias": -2.8
+ },
+ "fitted": {
+  "t_bias": -0.3,
+  "t_rmse": 2.5,
+  "rh_bias": 0,
+  "rh_rmse": 12.8,
+  "vapor_bias": -0.68,
+  "night_rh_bias": 11.7,
+  "night_vapor_bias": 2.46,
+  "roof_open_rh_bias": -0.3,
+  "roof_open_vapor_bias": -0.66
+ },
+ "held_out_days": {
+  "t_bias": -0.1,
+  "t_rmse": 2.6,
+  "rh_bias": -1.1,
+  "rh_rmse": 12.9,
+  "vapor_bias": -0.73,
+  "night_rh_bias": 10.7,
+  "night_vapor_bias": 2.58,
+  "roof_open_rh_bias": -0.8,
+  "roof_open_vapor_bias": -0.69
+ },
+ "params": {
+  "floor": 96,
+  "volume": 528,
+  "coverArea": 124.80000000000001,
+  "fcuRecCoolKw": 0,
+  "cap": 9600,
+  "uGlass": 0.009,
+  "curtainFactor": 0.5,
+  "solarGain": 0.35,
+  "leakAch": 0.1,
+  "maxVentAch": 10,
+  "fcuRecHeatKw": 6,
+  "transpDay": 0.0001,
+  "transpNight": 0.03,
+  "vaporCap": 40,
+  "transpVpdPow": 0,
+  "coverCondMh": 15
+ },
+ "grid": {
+  "uGlass": [
+   0.004,
+   0.0055,
+   0.007,
+   0.009,
+   0.011,
+   0.013
+  ],
+  "curtainFactor": [
+   0.35,
+   0.5,
+   0.7
+  ],
+  "solarGain": [
+   0.25,
+   0.35,
+   0.45,
+   0.55
+  ],
+  "leakAch": [
+   0.03,
+   0.06,
+   0.1,
+   0.3,
+   0.6,
+   1
+  ],
+  "maxVentAch": [
+   4,
+   6,
+   10,
+   15,
+   20,
+   35,
+   50
+  ],
+  "fcuRecHeatKw": [
+   1.5,
+   3,
+   6,
+   10,
+   15,
+   22,
+   30,
+   40
+  ],
+  "transpDay": [
+   0.00003,
+   0.00006,
+   0.0001,
+   0.0002,
+   0.0004,
+   0.0008
+  ],
+  "transpNight": [
+   0.001,
+   0.002,
+   0.004,
+   0.008,
+   0.016,
+   0.03
+  ],
+  "vaporCap": [
+   5,
+   10,
+   20,
+   40,
+   80
+  ],
+  "transpVpdPow": [
+   0,
+   0.5,
+   1
+  ],
+  "coverCondMh": [
+   15,
+   30,
+   60,
+   120
+  ]
+ }
+}

@@ -1,0 +1,26 @@
+{
+ "schema": "jaebaeman.sim_fit.open.v1",
+ "source": "해외 공개 온실 자료 dwarftomato_2024 (WUR Autonomous Greenhouse Challenge) — 재배사 운영 구획에 맞춘 값",
+ "days": 19,
+ "params": {
+  "floor": 96,
+  "volume": 528,
+  "coverArea": 124.80000000000001,
+  "fcuRecCoolKw": 0,
+  "cap": 9600,
+  "uGlass": 0.007,
+  "curtainFactor": 0.5,
+  "solarGain": 0.25,
+  "leakAch": 0.3,
+  "maxVentAch": 10,
+  "fcuRecHeatKw": 1.5,
+  "transpDay": 0.0001,
+  "transpNight": 0.016,
+  "vaporCap": 80,
+  "transpVpdPow": 0.5,
+  "coverCondMh": 60,
+  "fcuCoolKw": 0,
+  "fogGs": 0,
+  "fcuHeatKw": 11
+ }
+}
