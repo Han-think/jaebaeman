@@ -76,7 +76,7 @@
     }).join("");
     const worst = JUDGE.map((j) => {
       const rows = rowsFor(j, date);
-      if (rows === null) return { j, g: "기다림" };
+      if (rows === null) return { j, g: window.JB_DATA && window.JB_DATA.place ? "자료 없음" : "기다림" };
       const g = rows.reduce((m, r) => (SEV[r["등급"]] ?? -1) > (SEV[m] ?? -1) ? r["등급"] : m, rows.length ? "좋음" : "없음");
       return { j, g };
     });
