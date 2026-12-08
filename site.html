@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="site.css?v=1.5.1">
   <link rel="stylesheet" href="theme_dojo.css?v=1.0.4">  
   <script>if (/[?&]theme=off/.test(location.search)) document.documentElement.classList.add("theme-off");</script>
-<style>.s-crops th span{display:block;font-weight:400;font-size:.82em;opacity:.7}.s-crops td.s-go a{display:inline-block;margin:2px 4px 2px 0;padding:6px 10px;border-radius:999px;background:#1f8a4c;color:#fff;text-decoration:none;font-weight:700;white-space:nowrap}</style><style>.s-photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}.s-photos figure{margin:0}.s-photos img{width:100%;height:auto;border-radius:10px;display:block}.s-photos figcaption{font-size:.88em;margin-top:4px}</style>
+<style>.s-crops th span{display:block;font-weight:400;font-size:.82em;opacity:.7}.s-crops td.s-go a{display:inline-block;margin:2px 4px 2px 0;padding:6px 10px;border-radius:999px;background:#1f8a4c;color:#fff;text-decoration:none;font-weight:700;white-space:nowrap}</style><style>.s-pick{margin:18px 0 6px;padding:12px 16px;border:1px solid #cfe3d6;border-left:5px solid #1f8a4c;border-radius:12px;background:#f2f9f4;line-height:1.7}.s-pick a{display:inline-block;margin:2px 6px 2px 0;padding:4px 12px;border-radius:999px;background:#1f8a4c;color:#fff;text-decoration:none;font-weight:700}.s-pick small{display:block;opacity:.75}.s-photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}.s-photos figure{margin:0}.s-photos img{width:100%;height:auto;border-radius:10px;display:block}.s-photos figcaption{font-size:.88em;margin-top:4px}</style>
 </head>
 <body>
   <header class="s-top">
@@ -38,18 +38,21 @@
   </section>
 
   <main class="s-main">
+    <div class="s-pick"><b>지금 보는 자료: 한국 샘플</b> (합성 1년 · 딸기) — 다른 자료도 고를 수 있어요:
+      <a href="#crops">작물 3가지 (네덜란드 실제 기록)</a> <a href="#countries">나라 6곳 (그 위치의 실제 날씨)</a> <a href="#photos">생육 사진</a>
+      <small>운영 웹 · 앱 머리글의 '▾ 다른 자료 고르기'로도 바꿉니다.</small></div>
     <section id="why">
       <h2>왜 쓰나</h2>
       <div class="s-grid3">
-        <article class="s-num sky"><b>372 → 1,385시간</b><span>목표 온도 안에 머문 시간</span><p>견본 온실(합성 1년 자료)의 겨울 작기 194일을 같은 날씨로 두 번 돌려 견준 예시입니다. 실제 농가의 성과가 아닙니다.</p></article>
-        <article class="s-num leaf"><b>-72 %</b><span>비용 (냉방 포함)</span><p>작물에 필요한 만큼만 데우고 습도는 환기로 맞추면, 견본의 '그때 운영'(합성 규칙)보다 난방을 크게 줄입니다. 실제 온실에서는 운영 방식에 따라 폭이 달라집니다.</p></article>
+        <article class="s-num sky"><b>372 → 1,385시간</b><span>목표 온도 안에 머문 시간</span><p>샘플 온실(합성 1년 자료)의 겨울 작기 194일을 같은 날씨로 두 번 돌려 견준 예시입니다. 실제 농가의 성과가 아닙니다.</p></article>
+        <article class="s-num leaf"><b>-72 %</b><span>비용 (냉방 포함)</span><p>작물에 필요한 만큼만 데우고 습도는 환기로 맞추면, 샘플의 '그때 운영'(합성 규칙)보다 난방을 크게 줄입니다. 실제 온실에서는 운영 방식에 따라 폭이 달라집니다.</p></article>
         <article class="s-num berry"><b id="s-moves">—</b><span>움직일 때마다 남긴 이유</span><p>위 하루에서 창이나 커튼이 움직일 때마다 왜 그랬는지 한 줄씩 적었습니다.</p></article>
       </div>
     </section>
 
     <section id="compare">
-      <h2>같은 온실 · 같은 날씨 — 그때와 재배맨 (견본)</h2>
-      <p class="s-lead">견본 온실의 합성 1년 자료로 겨울 작기(194일)를 다시 그린 뒤, 같은 날씨에서 제어 규칙만 바꿔 견줬습니다. 숫자는 시연용 예시입니다.</p>
+      <h2>같은 온실 · 같은 날씨 — 그때와 재배맨 (샘플)</h2>
+      <p class="s-lead">샘플 온실의 합성 1년 자료로 겨울 작기(194일)를 다시 그린 뒤, 같은 날씨에서 제어 규칙만 바꿔 견줬습니다. 숫자는 시연용 예시입니다.</p>
       <div class="s-tablewrap"><table class="s-table">
         <thead><tr><th></th><th>그때 운영 (합성) → 재배맨</th></tr></thead>
         <tbody>
@@ -79,7 +82,7 @@
           <td>690 → 1,018시간</td><td><b>+3 %</b></td>
           <td>46 → 61시간</td><td>3 → 7시간</td><td>122 → 60시간</td>
           <td class="s-go"><a href="onsil.html?data=open:dwarftomato_2024#now">운영 웹</a> <a href="farm_app.html?data=open:dwarftomato_2024">앱</a></td></tr>
-          <tr><th>딸기<span>견본 (합성 1년)</span></th><td>—</td><td colspan="5">위 '왜 쓰나' · '비교'의 견본 숫자</td><td class="s-go"><a href="onsil.html?data=dummy#now">운영 웹</a> <a href="farm_app.html?data=dummy">앱</a></td></tr>
+          <tr><th>딸기<span>샘플 (합성 1년)</span></th><td>—</td><td colspan="5">위 '왜 쓰나' · '비교'의 샘플 숫자</td><td class="s-go"><a href="onsil.html?data=dummy#now">운영 웹</a> <a href="farm_app.html?data=dummy">앱</a></td></tr>
         </tbody></table></div>
       <p class="s-note">재현 오차 = 모델을 맞출 때 쓰지 않은 날로 잰 값. 목표 범위는 그 온실 재배사가 실제로 운영한 범위(기록의 20 ~ 80 %)라, '같은 범위를 덜 쓰고 지키나'로 읽습니다. 작물마다 좋아지는 것과 나빠지는 것이 다르게 나옵니다. 보광등 열 · 온실 높이는 가정입니다.</p>
       <p class="s-note">자료 출처: Autonomous Greenhouse Challenge 1회(2018, 오이) · 2회(2019, 방울토마토) — CC0, 4회(2024, 왜성 토마토) — CC BY 4.0. Wageningen University &amp; Research, 4TU.ResearchData. 원 자료를 30열 1분 형식으로 바꿔 씀.</p>
@@ -87,21 +90,21 @@
 
     <section id="countries">
       <h2>나라를 바꿔 보기 — 같은 온실, 그 나라 날씨</h2>
-      <p class="s-lead">같은 견본 온실(1,000 m², 딸기 견본 범위)을 나라마다 2024 ~ 25 겨울 작기(194일)의 실제 날씨에 놓고, 기본 운영과 재배맨을 견줬습니다. 날씨가 달라지면 아끼는 곳과 위험해지는 곳이 달라집니다.</p>
+      <p class="s-lead">같은 샘플 온실(1,000 m², 딸기 샘플 범위)을 나라마다 2024 ~ 25 겨울 작기(194일)의 실제 날씨에 놓고, 기본 운영과 재배맨을 견줬습니다. 날씨가 달라지면 아끼는 곳과 위험해지는 곳이 달라집니다.</p>
       <div class="s-tablewrap"><table class="s-table s-crops">
         <thead><tr><th>나라</th><th>난방 열<br><small>kWh/m²</small></th><th>비용</th><th>목표 범위 안</th><th>추운 밤</th><th>곰팡이 위험</th><th>30 °C 넘음</th><th>열어 보기</th></tr></thead>
         <tbody>
-          <tr><th>네덜란드 · 베스틀란트</th><td>213 → 62</td><td><b>-71 %</b></td>
+          <tr><th>네덜란드 · 베스틀란트<span>52.0°N 4.2°E · 유리온실 밀집지 · <a href="https://www.openstreetmap.org/?mlat=52.0&amp;mlon=4.2#map=9/52.0/4.2" target="_blank" rel="noopener">지도</a></span></th><td>213 → 62</td><td><b>-71 %</b></td>
           <td>217 → 702시간</td><td>40 → 6시간</td><td>42 → 157시간</td><td>63 → 5시간</td>
-          <td class="s-go"><a href="onsil.html?data=open:country_nl#now">운영 웹</a> <a href="farm_app.html?data=open:country_nl">앱</a></td></tr><tr><th>스페인 · 알메리아</th><td>106 → 16</td><td><b>-80 %</b></td>
+          <td class="s-go"><a href="onsil.html?data=open:country_nl#now">운영 웹</a> <a href="farm_app.html?data=open:country_nl">앱</a></td></tr><tr><th>스페인 · 알메리아<span>36.8°N 2.5°W · 비닐하우스 밀집지 · <a href="https://www.openstreetmap.org/?mlat=36.84&amp;mlon=-2.46#map=9/36.84/-2.46" target="_blank" rel="noopener">지도</a></span></th><td>106 → 16</td><td><b>-80 %</b></td>
           <td>510 → 798시간</td><td>4 → 0시간</td><td>209 → 321시간</td><td>19 → 47시간</td>
-          <td class="s-go"><a href="onsil.html?data=open:country_es#now">운영 웹</a> <a href="farm_app.html?data=open:country_es">앱</a></td></tr><tr><th>캐나다 · 리밍턴</th><td>210 → 105</td><td><b>-51 %</b></td>
+          <td class="s-go"><a href="onsil.html?data=open:country_es#now">운영 웹</a> <a href="farm_app.html?data=open:country_es">앱</a></td></tr><tr><th>캐나다 · 리밍턴<span>42.0°N 82.6°W · 북미 최대 온실 단지 · <a href="https://www.openstreetmap.org/?mlat=42.05&amp;mlon=-82.6#map=9/42.05/-82.6" target="_blank" rel="noopener">지도</a></span></th><td>210 → 105</td><td><b>-51 %</b></td>
           <td>498 → 960시간</td><td>68 → 379시간</td><td>105 → 90시간</td><td>72 → 27시간</td>
-          <td class="s-go"><a href="onsil.html?data=open:country_ca#now">운영 웹</a> <a href="farm_app.html?data=open:country_ca">앱</a></td></tr><tr><th>일본 · 시즈오카</th><td>183 → 36</td><td><b>-79 %</b></td>
+          <td class="s-go"><a href="onsil.html?data=open:country_ca#now">운영 웹</a> <a href="farm_app.html?data=open:country_ca">앱</a></td></tr><tr><th>일본 · 시즈오카<span>35.0°N 138.4°E · 딸기 · 시설 재배지 · <a href="https://www.openstreetmap.org/?mlat=34.98&amp;mlon=138.38#map=9/34.98/138.38" target="_blank" rel="noopener">지도</a></span></th><td>183 → 36</td><td><b>-79 %</b></td>
           <td>367 → 957시간</td><td>6 → 22시간</td><td>399 → 311시간</td><td>118 → 36시간</td>
-          <td class="s-go"><a href="onsil.html?data=open:country_jp#now">운영 웹</a> <a href="farm_app.html?data=open:country_jp">앱</a></td></tr><tr><th>미국 · 애리조나 윌콕스</th><td>165 → 31</td><td><b>-74 %</b></td>
+          <td class="s-go"><a href="onsil.html?data=open:country_jp#now">운영 웹</a> <a href="farm_app.html?data=open:country_jp">앱</a></td></tr><tr><th>미국 · 애리조나 윌콕스<span>32.2°N 109.8°W · 사막 고원 대형 온실 · <a href="https://www.openstreetmap.org/?mlat=32.25&amp;mlon=-109.83#map=9/32.25/-109.83" target="_blank" rel="noopener">지도</a></span></th><td>165 → 31</td><td><b>-74 %</b></td>
           <td>396 → 978시간</td><td>0 → 10시간</td><td>0 → 0시간</td><td>313 → 245시간</td>
-          <td class="s-go"><a href="onsil.html?data=open:country_us#now">운영 웹</a> <a href="farm_app.html?data=open:country_us">앱</a></td></tr><tr><th>한국 · 서울</th><td>212 → 82</td><td><b>-62 %</b></td>
+          <td class="s-go"><a href="onsil.html?data=open:country_us#now">운영 웹</a> <a href="farm_app.html?data=open:country_us">앱</a></td></tr><tr><th>한국 · 서울<span>37.6°N 127.0°E · 중부 내륙 · <a href="https://www.openstreetmap.org/?mlat=37.57&amp;mlon=126.98#map=9/37.57/126.98" target="_blank" rel="noopener">지도</a></span></th><td>212 → 82</td><td><b>-62 %</b></td>
           <td>419 → 1,152시간</td><td>15 → 168시간</td><td>74 → 103시간</td><td>73 → 17시간</td>
           <td class="s-go"><a href="onsil.html?data=open:country_kr#now">운영 웹</a> <a href="farm_app.html?data=open:country_kr">앱</a></td></tr>
         </tbody></table></div>

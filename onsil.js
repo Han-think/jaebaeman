@@ -1587,7 +1587,7 @@
       ${obsCard()}
       ${NO_COMPANY ? photoCard() : ""}
       ${NO_COMPANY ? "" : `<details class="fold big"><summary>팀의 생육 분석 — ${done} / ${GROWTH.length} 들어옴</summary><div class="grid2">${GROWTH.map(slot).join("")}</div>
-        <p class="note">자료는 현장에 받은 생육 조사와 주간 선별 기록입니다. 분석마다 결론 한 줄과 그래프 하나를 냅니다. 받은 기록에서 나온 값이라 견본 봅니다.</p></details>`}
+        <p class="note">자료는 현장에 받은 생육 조사와 주간 선별 기록입니다. 분석마다 결론 한 줄과 그래프 하나를 냅니다. 받은 기록에서 나온 값이라 샘플 봅니다.</p></details>`}
     </div>`;
   }
   function todayCrop() {
@@ -1956,7 +1956,7 @@
           <p><span class="badge">모델</span> 같은 1분 온실 모델 안에서 기존 운영과 재배맨을 비교한 값 (받은 기록에 맞춤)</p>
           <p><span class="badge">예보 + 모델</span> 오늘 기상청 예보를 같은 엔진에 넣어 미리 돌린 값 (공개 기본 계수)</p>
           <p><span class="badge assume">가정</span> 설비·설정을 가정한 계산 — 현장 확인 전</p>
-          <p class="muted">작기 비교: ${S.sb ? S.sb.days : "—"}일 (견본 합성 자료) · 예보: ${S.plan ? esc(S.plan.made_at) : "—"}</p>
+          <p class="muted">작기 비교: ${S.sb ? S.sb.days : "—"}일 (샘플 합성 자료) · 예보: ${S.plan ? esc(S.plan.made_at) : "—"}</p>
           <p class="muted">문서: 요구사항 정의서 v3.1 · 전체 설계서(48) · UI 설계서(49) · 온실 제어 요소(50) · 분석 데이터 구성(51)</p>
         </div></div>
       </div>

@@ -55,13 +55,13 @@
     cloudK: 0,
     // 구름이 밤하늘 손실을 줄이는 몫 (11/18): 손실 × (1 − cloudK × 전운량/10). 0 = 구름을 안 봄(예전 그대로)
     skyAvgF: 0.55,
-    // 구름 자료가 없을 때(예보 · 견본) 쓰는 평균 몫
+    // 구름 자료가 없을 때(예보 · 샘플) 쓰는 평균 몫
     curtainLightCut: 0,
     canopyCurve: null,
     // 주차별 작물 크기 (사진의 잎 덮은 비율, 평균 1) — 없으면 canopyStart → canopyEnd 직선                       // 낮에 친 보온커튼이 막는 빛의 몫 (다 쳤을 때, 11/18)
     heatShiftC: -1,
     coolShiftC: 0,
-    // 난방을 켜는 선(°C, − = 덜 데움) · 냉수를 켜는 선(+ = 덜 식힘). 11/18 밤 사용자: 최적 설정이 기본 (11/19 '절약'에서 이름 바꿈) — 난방 선 −1 °C (두 해 모두 그때보다 견본 기준, docs/75 §12-14). 0이면 품질 우선(현장 밤 하한 그대로). 맞는 온도를 세는 밴드는 그대로
+    // 난방을 켜는 선(°C, − = 덜 데움) · 냉수를 켜는 선(+ = 덜 식힘). 11/18 밤 사용자: 최적 설정이 기본 (11/19 '절약'에서 이름 바꿈) — 난방 선 −1 °C (두 해 모두 그때보다 샘플 기준, docs/75 §12-14). 0이면 품질 우선(현장 밤 하한 그대로). 맞는 온도를 세는 밴드는 그대로
     sunCutMin: 120,
     // 해 뜨기 전 난방 끊기 — 예보로 몇 분 앞의 해를 보나 (heatTiming)
     heaterSetC: -99,
@@ -88,7 +88,7 @@
     condHeatShare: 1,
     // 피복에 맺힐 때 나온 열 중 안 공기로 돌아오는 몫 (1 = 전부, 예전대로 · 두 해 맞춤에서 따져 봄 docs/_지난/58)
     solarZero: 0,
-    // 일사 센서의 0점 어긋남 (W/m²): 기록의 밤 값이 0이 아니면 그만큼 뺌 — 견본 온실 작기B은 밤에도 4.98이 찍힘 (11/16, 맞춘 값이 있으면 켬)
+    // 일사 센서의 0점 어긋남 (W/m²): 기록의 밤 값이 0이 아니면 그만큼 뺌 — 샘플 온실 작기B은 밤에도 4.98이 찍힘 (11/16, 맞춘 값이 있으면 켬)
     groundG: 0,
     groundCap: 300
     // 흙·베드·배지 저장열: 낮에 데워졌다 밤에 내놓음 (W/m²K, kJ/m²K) — 기록에 맞춘 값이 있으면 켬
@@ -1387,7 +1387,7 @@
     });
     $("ml-metrics").querySelector("tbody").innerHTML = rows.join("");
     const comp = mlModel.evidence_state === "COMPANY_RECORD_TEAM_ONLY";
-    const head = mlModel.summary_ko || `${comp ? "현장 견본 온실 1분 기록" : "합성 1년 자료"}로 학습한 릿지 회귀 (${mlModel.made_at}). 검증: ${mlModel.split.primary}.`;
+    const head = mlModel.summary_ko || `${comp ? "현장 샘플 온실 1분 기록" : "합성 1년 자료"}로 학습한 릿지 회귀 (${mlModel.made_at}). 검증: ${mlModel.split.primary}.`;
     $("ml-note").textContent = `${head} '나아진 정도' = 기준 대비 오차 감소. 예측과 실제의 차가 평소 95 % 범위를 넘으면 '괴리'(센서·장치 이상 의심). 새 CSV로 다시 학습: python scripts/train_ml_forecast.py --input 기록.csv`;
   }
   const hhmmOf = (m) => hhmm(m);
@@ -1512,7 +1512,7 @@
       scenario = SCENARIOS.find((s) => s.id === $("sim-scenario").value) || SCENARIOS[0];
       runs = simulate(scenario);
       if (OPTS.look) runs.plain = withoutLook(() => simulate(scenario)).rule.st;
-      $("sim-scenario-note").textContent = scenario.note + (scenario.prep && FIT ? " 운영·경보·농가 앱의 준비 목록은 공개 기본 계수로 만들어, 견본 온실에 맞춘 이 화면과 시각이 몇 분 다를 수 있음." : "") + ` 재배맨은 천창·커튼·차광만 바꾸고 난방은 중앙(${FIT && P.heaterSetC > -50 ? `열풍기 ${fmt(P.heaterSetC, 1)} °C` : "8 °C"} 기준)과 같음.` + (OPTS.look ? " 예측 제어: 15분마다 앞 2시간을 굴려 천창·커튼 계획을 고름." : "") + (FIT ? ` (모델: 견본 온실 ${FIT.days}일 기록에 맞춤 — 온도 ±${fmt(FIT.rmse.fitted.t_c, 1)} °C · 습도 ±${fmt(FIT.rmse.fitted.rh_pct)} %p)` : " (모델: 가정값)");
+      $("sim-scenario-note").textContent = scenario.note + (scenario.prep && FIT ? " 운영·경보·농가 앱의 준비 목록은 공개 기본 계수로 만들어, 샘플 온실에 맞춘 이 화면과 시각이 몇 분 다를 수 있음." : "") + ` 재배맨은 천창·커튼·차광만 바꾸고 난방은 중앙(${FIT && P.heaterSetC > -50 ? `열풍기 ${fmt(P.heaterSetC, 1)} °C` : "8 °C"} 기준)과 같음.` + (OPTS.look ? " 예측 제어: 15분마다 앞 2시간을 굴려 천창·커튼 계획을 고름." : "") + (FIT ? ` (모델: 샘플 온실 ${FIT.days}일 기록에 맞춤 — 온도 ±${fmt(FIT.rmse.fitted.t_c, 1)} °C · 습도 ±${fmt(FIT.rmse.fitted.rh_pct)} %p)` : " (모델: 가정값)");
       $("base-tag").textContent = "기존 운영 · 고정 설정 (가정)";
       $("sim-compare-label").textContent = "기존과 비교";
     } else {
@@ -1532,7 +1532,7 @@
         if (OPTS.look) runs.plain = withoutLook(() => simulateReplay(expand(payload), replayDate, prev)).rule.st;
         const rhNote = runs.outRhShare > 0.5 ? "외기 습도는 기록값." : "외기 습도는 기록에 없어 그날 최저기온으로 추정.";
         const me = runs.modelErr || {};
-        $("sim-scenario-note").textContent = `${replayDate} · ${replayRoot.includes("company") ? "견본 온실 기록" : "합성 자료"} · 위 실제 운영 / 아래 재배맨` + (me.t != null ? ` · 모델 점검(기록 장치 그대로): 온도 ±${fmt(me.t, 1)} °C · 습도 ±${fmt(me.rh)} %p` : "") + " · 재배맨은 천창·커튼·차광만 바꿈 (FCU·안개 분무·유동팬은 기록 그대로)" + (OPTS.look ? ` · 예측 제어: 바깥 예보 = ${OPTS.fc === "record" || !FC_HIST ? "기록의 1시간 평균 (완벽한 예보 가정)" : OPTS.fc === "forecast" ? "그때 나온 과거 예보 (Open-Meteo.com, CC BY 4.0)" : "과거 예보 − 어제 오차"}${OPTS.fcAnchor ? ", 지금 잰 값에 붙여 변화만 씀" : ""}` : "");
+        $("sim-scenario-note").textContent = `${replayDate} · ${replayRoot.includes("company") ? "샘플 온실 기록" : "합성 자료"} · 위 실제 운영 / 아래 재배맨` + (me.t != null ? ` · 모델 점검(기록 장치 그대로): 온도 ±${fmt(me.t, 1)} °C · 습도 ±${fmt(me.rh)} %p` : "") + " · 재배맨은 천창·커튼·차광만 바꿈 (FCU·안개 분무·유동팬은 기록 그대로)" + (OPTS.look ? ` · 예측 제어: 바깥 예보 = ${OPTS.fc === "record" || !FC_HIST ? "기록의 1시간 평균 (완벽한 예보 가정)" : OPTS.fc === "forecast" ? "그때 나온 과거 예보 (Open-Meteo.com, CC BY 4.0)" : "과거 예보 − 어제 오차"}${OPTS.fcAnchor ? ", 지금 잰 값에 붙여 변화만 씀" : ""}` : "");
         $("base-tag").textContent = "실제 운영 · 기록 그대로";
         $("sim-compare-label").textContent = "실제와 비교";
       } catch (e) {
@@ -1615,7 +1615,7 @@
     if (want && SCENARIOS.some((x) => x.id === want)) $("sim-scenario").value = want;
     $("sim-date").innerHTML = replayDates.map((d) => `<option value="${d}"${d === "2026-01-10" ? " selected" : ""}>${d}</option>`).join("");
     if (!replayDates.length) $("sim-source").querySelector('[data-source="replay"]').disabled = true;
-    $("data-source").textContent = `목표: 환경관리 기준(conditions.csv) · 흐름 그림: 2-D 간이 유체(가정) · 기록: ${meta && meta.datasetKind === "COMPANY_RECORD_TEAM_ONLY" || (replayRoot || "").includes("company") ? "현장 견본 온실 (견본)" : "합성 1년"} · 예측: ${mlModel ? mlModel.evidence_state === "COMPANY_RECORD_TEAM_ONLY" ? "견본 온실 기록 학습" : "합성 학습" : "없음"}`;
+    $("data-source").textContent = `목표: 환경관리 기준(conditions.csv) · 흐름 그림: 2-D 간이 유체(가정) · 기록: ${meta && meta.datasetKind === "COMPANY_RECORD_TEAM_ONLY" || (replayRoot || "").includes("company") ? "현장 샘플 온실 (샘플)" : "합성 1년"} · 예측: ${mlModel ? mlModel.evidence_state === "COMPANY_RECORD_TEAM_ONLY" ? "샘플 온실 기록 학습" : "합성 학습" : "없음"}`;
     if (window.SimFlow) {
       flowRule = window.SimFlow.create($("sim-canvas"));
       flowBase = window.SimFlow.create($("sim-canvas-base"));
