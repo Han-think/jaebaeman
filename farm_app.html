@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#14332A">
+  <title>재배맨 · 우리 온실</title>
+  <link rel="icon" type="image/png" href="assets/saibaman.png">
+  <script>if (window.top !== window) document.documentElement.classList.add("in-frame");</script>
+  <link rel="stylesheet" href="zb_seg.css?v=1.2.0">
+  <link rel="stylesheet" href="site_nav.css?v=1.1.0">
+  <link rel="stylesheet" href="farm_ui.css?v=1.0.0">
+  <link rel="stylesheet" href="farm_app.css?v=1.17.4">
+  <link rel="stylesheet" href="theme_dojo.css?v=1.0.4">  
+  <script>if (/[?&]theme=off/.test(location.search)) document.documentElement.classList.add("theme-off");</script>
+  <script src="data_source.js?v=1.1.0" defer></script>
+  <script src="central_api.js?v=0.0.9" defer></script>
+  <script src="ml_core.js?v=1.1.0" defer></script>
+  <script src="scene.js?v=1.0.1" defer></script>
+  <script src="farm_app.js?v=1.7.2" defer></script>
+  <script src="prep_plan.js?v=1.0.0" defer></script>
+  <script src="farm_app_prep.js?v=1.0.2" defer></script>
+  <script src="farm_app_judge.js?v=1.2.1" defer></script>
+  <script src="growth_eval.js?v=1.0.0" defer></script>
+  <script src="farm_app_grow.js?v=1.2.0" defer></script>
+  <script src="farm_app_flow.js?v=1.2.1" defer></script>
+</head>
+<body data-mode="demo" class="farm fa">
+<div class="zb-bar"><a class="zb-brand" href="site.html">재배맨</a><nav class="zb-seg" aria-label="재배맨 화면"><a href="site.html" title="소개 — 재배맨 전체 안내 (처음 화면)">소개</a><a href="onsil.html#now" title="운영 웹 — PC · 태블릿에서 보는 관리 화면">운영 웹</a><a href="farm_app.html" title="운영 앱 — 농가가 휴대폰으로 보는 화면" aria-current="page">운영 앱</a></nav><small>농가가 휴대폰으로 보는 화면 — 견본 자료로 하루를 재생</small></div>
+<div class="farm-shell">
+  <aside class="farm-side">
+    <div class="farm-brand"><span class="farm-brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22V12"/><path d="M12 12c-4 0-7-3-7-7 4 0 7 3 7 7z"/><path d="M12 12c4 0 7-3 7-7-4 0-7 3-7 7z"/></svg></span><span><strong>재배맨</strong><small>농가 앱</small></span></div>
+    <header class="topbar">
+      <nav class="primary-nav" aria-label="주요 메뉴">
+        <a class="primary-nav-link" href="onsil.html#now" data-nav="dash"><span class="primary-nav-icon" aria-hidden="true">◆</span>대시보드</a>
+      </nav>
+      <div class="topbar-actions"><div class="topbar-label">농가 앱</div></div>
+    </header>
+  </aside>
+  <div class="farm-main fa-app">
+    <header class="fa-top">
+    <div class="fa-brand"><span class="fa-mark" aria-hidden="true">🌱</span><span><strong>우리 온실</strong><small><button type="button" id="fa-house" class="fa-src">미리보기</button></small></span></div>
+    <span class="fa-pill" id="fa-status" role="status">준비 중</span>
+  </header>
+  <nav class="fa-tabs" id="fa-tabs" role="tablist" aria-label="화면 고르기">
+    <button type="button" role="tab" id="tab-now" data-view="now" aria-controls="view-now" aria-selected="true"><span class="fa-tab-ic" aria-hidden="true">●</span>지금</button>
+    <button type="button" role="tab" id="tab-todo" data-view="todo" aria-controls="view-todo" aria-selected="false"><span class="fa-tab-ic" aria-hidden="true">✔</span>할 일<b class="fa-badge" id="fa-badge" hidden></b></button>
+    <button type="button" role="tab" id="tab-photo" data-view="photo" aria-controls="view-photo" aria-selected="false"><span class="fa-tab-ic" aria-hidden="true">◉</span>작물</button>
+    <button type="button" role="tab" id="tab-past" data-view="past" aria-controls="view-past" aria-selected="false"><span class="fa-tab-ic" aria-hidden="true">◷</span>지난 날</button>
+    <button type="button" role="tab" id="tab-more" data-view="more" aria-controls="view-more" aria-selected="false"><span class="fa-tab-ic" aria-hidden="true">≡</span>더보기</button>
+  </nav>
+  <main class="fa-main" id="fa-main">
+  <div class="fa-view" id="view-now" role="tabpanel" aria-labelledby="tab-now">
+    <section class="fa-headline" id="fa-headline" aria-live="polite">불러오는 중…</section>
+
+    <section class="fa-card fa-brief" aria-labelledby="fa-brief-h">
+      <h2 id="fa-brief-h">오늘 밤 · 장치</h2>
+      <div class="fa-brief-row"><span class="lab">오늘 밤</span><span id="fa-brief-night">예보를 불러오는 중…</span></div>
+      <div class="fa-brief-row"><span class="lab">다음 준비</span><span id="fa-brief-next">—</span></div>
+      <div class="fa-brief-row"><span class="lab">장치</span><span id="fa-brief-dev">기록을 불러오는 중…</span></div>
+      <button type="button" class="fa-link" id="fa-brief-go">할 일 · 준비 전부 보기 →</button>
+    </section>
+
+    <section class="fa-card" aria-labelledby="fa-now-h">
+      <h2 id="fa-now-h">지금</h2>
+      <div class="fa-now">
+        <div class="fa-tile"><span>안 온도</span><strong id="fa-now-t">—</strong></div>
+        <div class="fa-tile"><span>안 습도</span><strong id="fa-now-rh">—</strong></div>
+        <div class="fa-tile out"><span>바깥 온도</span><strong id="fa-now-tout">—</strong></div>
+        <div class="fa-tile out"><span>바깥 습도</span><strong id="fa-now-rhout">—</strong></div>
+        <div class="fa-tile leaf"><span>잎 마름 (VPD)</span><strong id="fa-now-vpd">—</strong><small id="fa-now-vpd-s"></small></div>
+        <div class="fa-tile leaf"><span>결로 여유</span><strong id="fa-now-dew">—</strong><small id="fa-now-dew-s"></small></div>
+      </div>
+
+      <p class="fa-when" id="fa-when"></p>
+    </section>
+
+    <section class="fa-card" id="fa-flow-card" aria-labelledby="fa-flow-h" hidden>
+      <h2 id="fa-flow-h">온실 단면 <small>공기 흐름 · 잎 마름 · 결로</small></h2>
+      <canvas id="fa-flow-cv" class="fa-flow-cv" hidden aria-label="온실 단면 — 공기 흐름 · 온도 · 잎 마름 · 결로 여유 (24 m 단면 계산을 줄인 모델, 가정)"></canvas>
+      <div class="fa-flow-views" id="fa-flow-views" role="group" aria-label="그림 고르기" hidden></div>
+      <p class="fa-flow-say" id="fa-flow-say"></p>
+      <button class="fa-btn" type="button" id="fa-flow-load">단면 그림을 불러오는 중… <small>(1 ~ 2 MB — 지금 장면에 맞는 판만 받음)</small></button>
+      <p class="fa-muted small">지금 보고 있는 시각의 장치 자리 · 안팎 온도로 그립니다. 미리 계산한 5,176가지 상황에서 가장 가까운 것을 불러 그린 그림이라, 크기보다 방향과 자리 차이를 봅니다. <a href="onsil.html#now">직접 바꿔 보는 '1시간 뒤 미리 보기'는 운영 웹에서 →</a></p>
+    </section>
+
+    <button class="fa-btn primary fa-gophoto" type="button" id="fa-gophoto">이번 주 작물 보기 — 고정 카메라 사진 · 판정 →</button>
+
+    <section class="fa-card" aria-labelledby="fa-next-h">
+      <h2 id="fa-next-h">앞으로</h2>
+      <div class="fa-next" id="fa-next"><p class="fa-muted">30분 자료가 쌓이면 예측을 보여 드립니다.</p></div>
+    </section>
+  </div>
+
+  <div class="fa-view" id="view-todo" role="tabpanel" aria-labelledby="tab-todo" hidden>
+    <section class="fa-card" aria-labelledby="fa-alerts-h">
+      <h2 id="fa-alerts-h">내가 할 일</h2>
+      <ul class="fa-alerts" id="fa-alerts"><li class="fa-ok">지금은 할 일이 없습니다.</li></ul>
+    </section>
+
+    <section class="fa-card fa-prep" id="fa-prep-card" aria-labelledby="fa-prep-h">
+      <h2 id="fa-prep-h">오늘 밤 준비 <small>기상청 예보</small></h2>
+      <p class="fa-prep-sum" id="fa-prep-sum">예보를 불러오는 중…</p>
+      <p class="fa-prep-soon" id="fa-prep-soon" role="status" hidden></p>
+      <ol class="fa-prep-list" id="fa-prep-list"></ol>
+      <div class="fa-actions">
+        <button class="fa-btn" type="button" id="fa-prep-more" hidden>남은 준비 더 보기</button>
+        <button class="fa-btn" type="button" id="fa-prep-notify" hidden>시각 10분 전에 알림 받기</button>
+      </div>
+      <p class="fa-muted small" id="fa-prep-foot"></p>
+    </section>
+  </div>
+
+  <div class="fa-view" id="view-photo" role="tabpanel" aria-labelledby="tab-photo" hidden>
+    <section class="fa-card" id="fa-grow-card" aria-labelledby="fa-grow-h" hidden>
+      <h2 id="fa-grow-h">이번 주 작물 <small>고정 카메라 두 대 · 하루 두 번 · 같은 자리</small></h2>
+      <div id="fa-grow"></div>
+    </section>
+
+    <section class="fa-card" aria-labelledby="fa-judge-h">
+      <h2 id="fa-judge-h">작물 판단 <small>환경 · 뿌리 쪽 · 생육 속도</small></h2>
+      <div id="fa-judge"><p class="fa-muted">판단 표를 불러오는 중…</p></div>
+    </section>
+  </div>
+
+  <div class="fa-view" id="view-past" role="tabpanel" aria-labelledby="tab-past" hidden>
+    <section class="fa-card" aria-labelledby="fa-past-h">
+      <h2 id="fa-past-h">지난 날 보기</h2>
+      <p class="fa-muted">받은 기록에서 날짜를 고르면 그날을 지금처럼 틀어 봅니다.</p>
+      <div id="fa-demo" class="fa-form">
+        <div class="fa-ymd" role="group" aria-label="기록 날짜">
+          <label>년 <select id="fa-y"></select></label>
+          <label>월 <select id="fa-m"></select></label>
+          <label>일 <select id="fa-d"></select></label>
+        </div>
+        <select id="fa-date" hidden aria-hidden="true" tabindex="-1"></select>
+        <label>시각 <input type="range" id="fa-time" min="30" max="1439" step="1"> <output id="fa-time-out"></output></label>
+        <label class="fa-check"><input type="checkbox" id="fa-follow" checked> 지금 시각을 따라가기</label>
+      </div>
+      <p class="fa-muted fa-past-off">우리 온실 서버에 연결해 둔 동안에는 날짜를 고를 수 없습니다. 더보기에서 '미리보기'로 바꾸세요.</p>
+      <p class="fa-muted fa-srcline" id="fa-srcline" hidden>지금 견본 자료(합성 1년)를 보고 있습니다 — <a href="#" id="fa-srcback">받은 기록으로 바꾸기</a></p>
+      <div class="fa-actions"><a class="fa-btn" href="onsil.html#now">이 날을 관리 화면에서 자세히 보기</a></div>
+    </section>
+
+    <section class="fa-card" id="fa-day-card" aria-labelledby="fa-day-h">
+      <h2 id="fa-day-h">그날 하루 <small id="fa-day-date"></small></h2>
+      <div class="fa-now">
+        <div class="fa-tile"><span id="fa-day-at">고른 시각 안 온도</span><strong id="fa-day-t">—</strong></div>
+        <div class="fa-tile"><span>고른 시각 안 습도</span><strong id="fa-day-rh">—</strong></div>
+        <div class="fa-tile"><span>하루 가장 낮은 안 온도</span><strong id="fa-day-min">—</strong></div>
+        <div class="fa-tile"><span>하루 가장 높은 안 온도</span><strong id="fa-day-max">—</strong></div>
+      </div>
+      <p class="fa-day-wet" id="fa-day-wet"></p>
+      <svg class="fa-chart fa-day-chart" id="fa-day-chart" viewBox="0 0 320 140" role="img" aria-label="그날 24시간 안 온도"></svg>
+      <p class="fa-legend"><span class="sw act"></span>안 온도 <span class="sw out"></span>바깥 온도 <span class="sw mark"></span>고른 시각</p>
+    </section>
+  </div>
+
+  <div class="fa-view" id="view-more" role="tabpanel" aria-labelledby="tab-more" hidden>
+    <section class="fa-card" aria-labelledby="fa-links-h">
+      <h2 id="fa-links-h">다른 화면</h2>
+      <div class="fa-actions"><a class="fa-btn" href="onsil.html#now">관리 앱</a><a class="fa-btn" href="site.html">소개</a></div>
+    </section>
+    <section class="fa-card" aria-labelledby="fa-how-h">
+      <h2 id="fa-how-h">어떻게 계산하나</h2>
+      <p class="fa-how"><strong>먼저 그 해를 재현</strong>그 해의 바깥 날씨(기상청 관측과 대조)와 기록된 장치를 넣어 온실 안을 다시 계산하고, 잰 값과 견줍니다. 맞는 만큼만 그 위에서 제어를 견줍니다.</p>
+      <p class="fa-how"><strong>1시간 뒤 예측</strong>지금까지 쌓인 1분 기록으로 학습한 모델이 30분 · 1시간 뒤 안 온도와 습도를 계산합니다.</p>
+      <p class="fa-how"><strong>온실의 하루</strong>1분마다 열과 수증기가 들고 나는 양을 더하고 빼는 수지식으로 계산합니다. 들어오는 열(햇빛 · FCU · 열풍기 · 바닥)에서 나가는 열(유리 · 환기)을 빼 온도를, 증산에서 환기 · 결로를 빼 습도를 구합니다.</p>
+      <p class="fa-how"><strong>재배맨이었다면</strong>같은 날씨, 같은 온실 식에 제어 규칙만 바꿔 넣어 다시 계산했습니다. 차이는 규칙에서만 나옵니다.</p>
+    </section>
+    <section class="fa-card" aria-labelledby="fa-acc-h">
+      <h2 id="fa-acc-h">예측이 맞고 있나요?</h2>
+      <div class="fa-acc" id="fa-accuracy"><p class="fa-muted">예측한 시각이 지나면 실제와 맞춰 봅니다.</p></div>
+      <svg class="fa-chart" id="fa-chart" viewBox="0 0 320 120" role="img" aria-label="최근 3시간 안 온도: 실제와 30분 전 예측"></svg>
+      <p class="fa-legend"><span class="sw act"></span>실제 안 온도 <span class="sw pred"></span>30분 전에 한 예측</p>
+    </section>
+    <section class="fa-card" aria-labelledby="fa-model-h">
+      <h2 id="fa-model-h">예측 모델</h2>
+      <p id="fa-model" class="fa-model">—</p>
+      <div class="fa-actions">
+        <label class="fa-btn primary" id="fa-upload-label"><input type="file" accept=".csv,text/csv" id="fa-file" hidden>기록(CSV) 올려서 다시 학습</label>
+        <button class="fa-btn" type="button" id="fa-retrain">쌓인 기록으로 지금 다시 학습</button>
+      </div>
+      <p class="fa-job" id="fa-job" aria-live="polite"></p>
+      
+    </section>
+
+    <details class="fa-card fa-settings" id="fa-settings">
+      <summary>연결 설정</summary>
+      <div class="fa-seg" id="fa-mode" role="tablist" aria-label="보기 방식">
+        <button type="button" data-mode="demo" aria-selected="true">미리보기 (서버 없이)</button>
+        <button type="button" data-mode="server" aria-selected="false">우리 온실 서버</button>
+      </div>
+      <form id="fa-login" class="fa-form" hidden>
+        <label>서버 주소 <input id="fa-url" type="url" inputmode="url" placeholder="http://127.0.0.1:8000" autocomplete="url"></label>
+        <label>아이디 <input id="fa-user" autocomplete="username"></label>
+        <label>비밀번호 <input id="fa-pass" type="password" autocomplete="current-password"></label>
+        <button class="fa-btn primary" type="submit">연결</button>
+        <label>온실 <select id="fa-gh"></select></label>
+        <p class="fa-job" id="fa-login-msg" aria-live="polite"></p>
+      </form>
+    </details>
+  </div>
+  </main>
+
+  <footer class="fa-foot">예측은 참고용입니다. 장치를 직접 움직이지 않습니다.</footer>
+  </div>
+</div>
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const paint = () => { if (!window.DayScene) return; const n = new Date(), sky = window.DayScene.skyAt(n.getHours() + n.getMinutes() / 60); const t = document.querySelector(".fa-top"); if (t) t.style.background = `linear-gradient(${sky.top}, ${sky.bot})`; };
+    paint(); setInterval(paint, 300000);
+  });
+</script>
+</body>
+</html>

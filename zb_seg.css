@@ -1,0 +1,182 @@
+.zb-seg {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .14);
+  border: 1px solid rgba(255, 255, 255, .28);
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+.zb-seg a,
+.zb-seg a:visited {
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+  padding: 7px 12px;
+  border-radius: 999px;
+  color: inherit;
+  opacity: .92;
+}
+.zb-seg a:hover {
+  opacity: 1;
+  background: rgba(255, 255, 255, .16);
+}
+.zb-seg a[aria-current=page] {
+  background: #F28C28;
+  color: #fff;
+  opacity: 1;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, .25);
+}
+.zb-seg.light {
+  background: rgba(0, 0, 0, .05);
+  border-color: rgba(0, 0, 0, .14);
+}
+.zb-seg.light a:hover {
+  background: rgba(0, 0, 0, .06);
+}
+html.in-frame .zb-seg,
+html.in-frame .zb-bar {
+  display: none !important;
+}
+@media (max-width: 420px) {
+  .zb-seg a,
+  .zb-seg a:visited {
+    font-size: 12px;
+    padding: 6px 9px;
+  }
+}
+.zb-seg a {
+  display: inline-block !important;
+}
+.zb-seg a[aria-current=page] {
+  color: #16284F;
+  font-weight: 900;
+}
+.zb-seg {
+  background: rgba(22, 40, 79, .05);
+  border-color: rgba(22, 40, 79, .16);
+  color: #16284F;
+}
+.zb-seg a:hover {
+  background: rgba(22, 40, 79, .07);
+}
+html:not(.theme-off) body.onsil header.top {
+  background: rgba(255, 255, 255, .94);
+  backdrop-filter: blur(8px);
+  color: #16284F;
+  border: 2px solid #16284F;
+  border-radius: 999px;
+  box-shadow: 0 3px 0 #16284F;
+  margin: 10px 12px 0;
+  padding: 7px 10px 7px 22px;
+  top: 10px;
+}
+html:not(.theme-off) body.onsil header.top a.brand {
+  color: #16284F;
+  text-shadow: none;
+}
+html:not(.theme-off) body.onsil header.top .srcsw,
+html:not(.theme-off) body.onsil header.top .right {
+  color: #4A5876;
+}
+html:not(.theme-off) body.onsil header.top .right .clock,
+html:not(.theme-off) body.onsil header.top #on-clock,
+html:not(.theme-off) body.onsil header.top .clockbox {
+  color: #16284F;
+}
+html:not(.theme-off) body.onsil header.top .tabs a {
+  color: #16284F;
+}
+html:not(.theme-off) body.onsil header.top .tabs a:hover {
+  background: rgba(22, 40, 79, .07);
+}
+html:not(.theme-off) body.onsil header.top .tabs a.on {
+  background: #F28C28;
+  color: #16284F;
+}
+html:not(.theme-off) body.onsil header.top .steps button {
+  background: #fff;
+  color: #16284F;
+  border-color: #16284F;
+}
+body.onsil header.top > .zb-seg::before {
+  background: rgba(22, 40, 79, .25) !important;
+}
+@media (max-width: 960px) {
+  html:not(.theme-off) body.onsil header.top {
+    border-radius: 22px;
+    margin: 8px 8px 0;
+    padding: 8px 12px;
+  }
+}
+.zb-bar {
+  background: rgba(255, 255, 255, .94) !important;
+  color: #16284F !important;
+  border: 2px solid #16284F;
+  border-radius: 22px;
+  box-shadow: 0 3px 0 #16284F;
+  margin: 8px 8px 0;
+}
+body.fa .zb-bar .zb-brand {
+  color: #16284F !important;
+}
+body.fa .zb-bar .zb-seg a:not([aria-current]),
+body.fa .zb-bar .zb-seg a:not([aria-current]):visited {
+  color: #16284F !important;
+}
+.zb-bar small {
+  color: #4A5876;
+  opacity: 1 !important;
+}
+@media (min-width: 760px) {
+  .zb-bar {
+    border-radius: 999px;
+    max-width: 1120px;
+    margin: 12px auto 0;
+    padding: 8px 10px 8px 22px !important;
+  }
+}
+html:not(.theme-off) body.onsil header.top #on-clock,
+html:not(.theme-off) body.onsil header.top .clock {
+  color: #16284F !important;
+}
+html:not(.theme-off) body.onsil header.top .srcsw,
+html:not(.theme-off) body.onsil header.top #on-src {
+  color: #4A5876 !important;
+}
+html:not(.theme-off) body.fa nav.fa-tabs {
+  background: rgba(255, 255, 255, .96);
+  backdrop-filter: blur(8px);
+  border: 2px solid #16284F;
+  border-radius: 999px;
+  box-shadow: 0 3px 0 #16284F;
+  padding: 4px;
+  gap: 2px;
+}
+html:not(.theme-off) body.fa nav.fa-tabs button {
+  min-height: 50px;
+  border-radius: 999px;
+  color: #16284F;
+}
+html:not(.theme-off) body.fa nav.fa-tabs button[aria-selected=true] {
+  background: #F28C28;
+  color: #16284F;
+  box-shadow: none;
+}
+@media (max-width: 759px) {
+  html:not(.theme-off) body.fa nav.fa-tabs {
+    left: 8px;
+    right: 8px;
+    bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+  }
+}
+@media (min-width: 760px) {
+  html:not(.theme-off) body.fa nav.fa-tabs {
+    top: 8px;
+    margin: 8px;
+    width: auto;
+  }
+}

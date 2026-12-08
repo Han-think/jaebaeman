@@ -1,0 +1,36 @@
+{
+  "schema": "jaebaeman.materials.v1",
+  "evidence_state": "PUBLIC_REFERENCE_ASSUMED",
+  "note": "온실 요소별 재질과 열·빛 성질 — 문헌·제조사 자료의 대표값(가정). 이 온실 실제 자재의 시험값이 아니며, 정확한 값은 LBNL WINDOW/THERM 계산이나 자재 시험성적서로 바꿔 넣는다. 계산은 '지금' 재질(받은 기록에 맞춘 값) 대비 비율로만 바꾼다.",
+  "how": "피복: 열관류율 U 비율 → 피복으로 빠지는 열, 투과율 비율 → 들어오는 햇빛 · 보온커튼: 쳤을 때 남는 열손실 비율 · 차광막: 가리는 햇빛 비율 · 틈막이: 닫았을 때 새는 공기(외풍) 비율",
+  "groups": [
+    { "id": "cover", "name": "지붕·벽 피복", "device": "천창·지붕 (1)", "unit": "U W/m²K · 햇빛 투과율",
+      "options": [
+        { "id": "glass4", "name": "단판유리 4 mm", "u": 6.2, "tau": 0.89, "base": true, "memo": "지금 온실 (유리온실)" },
+        { "id": "glass_diffuse", "name": "확산유리 4 mm", "u": 6.2, "tau": 0.88, "memo": "빛을 퍼뜨려 그늘이 줄어듦 — 열은 단판유리와 같음" },
+        { "id": "glass_double", "name": "복층유리", "u": 3.0, "tau": 0.79, "memo": "열손실 절반, 빛은 10 %쯤 줄어듦" },
+        { "id": "po1", "name": "PO 필름 1겹", "u": 6.6, "tau": 0.88, "memo": "비닐온실 기본" },
+        { "id": "po2", "name": "PO 필름 2겹 (공기층)", "u": 4.0, "tau": 0.78, "memo": "이중 피복" },
+        { "id": "pc16", "name": "PC 복층판 16 mm", "u": 2.6, "tau": 0.76, "memo": "단열은 가장 좋고 빛은 가장 적음" }
+      ] },
+    { "id": "curtain", "name": "보온커튼", "device": "보온커튼 (2)", "unit": "쳤을 때 남는 열손실",
+      "options": [
+        { "id": "none", "name": "없음", "factor": 1.0, "memo": "커튼을 쳐도 효과 없음으로 계산" },
+        { "id": "nonwoven", "name": "부직포 1겹", "factor": 0.7, "memo": "열손실 30 % 줄임" },
+        { "id": "alu", "name": "알루미늄 스크린", "factor": 0.5, "base": true, "memo": "지금 계산값 (열손실 절반)" },
+        { "id": "multi", "name": "다겹보온커튼", "factor": 0.35, "memo": "열손실 65 % 줄임" }
+      ] },
+    { "id": "shade", "name": "차광막", "device": "차광 (3)", "unit": "가리는 햇빛",
+      "options": [
+        { "id": "s35", "name": "차광 35 %", "cut": 0.35, "memo": "약한 차광" },
+        { "id": "s60", "name": "차광 60 %", "cut": 0.6, "base": true, "memo": "지금 계산값" },
+        { "id": "s75", "name": "차광 75 %", "cut": 0.75, "memo": "한여름용" }
+      ] },
+    { "id": "seal", "name": "틈막이 (외풍)", "device": "옆 커튼·벽 (10)", "unit": "닫았을 때 새는 공기",
+      "options": [
+        { "id": "std", "name": "보통", "leak": 1.0, "base": true, "memo": "지금 계산값" },
+        { "id": "tight", "name": "틈막이 보강", "leak": 0.6, "memo": "새는 공기 40 % 줄임" },
+        { "id": "loose", "name": "낡음", "leak": 1.5, "memo": "새는 공기 50 % 늘어남" }
+      ] }
+  ]
+}

@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>재배맨 — 온실의 하루를 지키는 관리 시스템</title>
+  <link rel="stylesheet" href="zb_seg.css?v=1.2.0">
+  <link rel="stylesheet" href="site.css?v=1.5.1">
+  <link rel="stylesheet" href="theme_dojo.css?v=1.0.4">  
+  <script>if (/[?&]theme=off/.test(location.search)) document.documentElement.classList.add("theme-off");</script>
+</head>
+<body>
+  <header class="s-top">
+    <a class="s-brand" href="#top">재배맨</a>
+    <nav><a href="#day">하루 보기</a><a href="#why">왜 쓰나</a><a href="#compare">비교</a><a href="#urgent">급할 때</a><a href="#calc">계산법</a><a href="#check">검증</a><a href="#learn">해 보기</a><a href="#app">앱 모습</a></nav><nav class="zb-seg light" aria-label="재배맨 화면"><a href="site.html" title="소개 — 재배맨 전체 안내 (처음 화면)" aria-current="page">소개</a><a href="onsil.html#now" title="운영 웹 — PC · 태블릿에서 보는 관리 화면">운영 웹</a><a href="farm_app.html" title="운영 앱 — 농가가 휴대폰으로 보는 화면">운영 앱</a></nav>
+  </header>
+
+  <section class="s-day" id="day" aria-label="온실의 하루 — 스크롤하면 시간이 흐릅니다">
+    <div class="s-stage" id="s-stage">
+      <div class="s-intro" id="top">
+        <h1>아래로 내리면<br>온실의 하루가 흐릅니다</h1>
+        <p>해가 뜨고, 더워지고, 소나기가 오고, 밤이 됩니다. 그때마다 재배맨이 창과 커튼을 어떻게 움직이는지 보세요.</p>
+        <button type="button" class="s-play" id="s-play">▶ 하루 자동으로 보기</button>
+      </div>
+      <div class="s-pic">
+        <svg id="s-svg" viewBox="0 0 1000 560" role="img" aria-label="온실 단면: 시간에 따라 천창, 보온커튼, 차광이 움직입니다"></svg>
+      </div>
+      <aside class="s-card" aria-live="polite">
+        <div class="s-clock"><b id="s-time">00:00</b><span id="s-wx">—</span></div>
+        <h2 id="s-title">—</h2>
+        <p id="s-body">—</p>
+        <div class="s-chips" id="s-chips"></div>
+        <p class="s-why"><span>지금 왜</span><em id="s-why">—</em></p>
+      </aside>
+      <div class="s-line" id="s-line" aria-hidden="true"><div class="s-line-bar" id="s-line-bar"></div><i id="s-line-dot"></i><span>6시</span><span>12시</span><span>18시</span><span>0시</span><span>6시</span></div>
+    </div>
+  </section>
+
+  <main class="s-main">
+    <section id="why">
+      <h2>왜 쓰나</h2>
+      <div class="s-grid3">
+        <article class="s-num sky"><b>372 → 1,385시간</b><span>목표 온도 안에 머문 시간</span><p>견본 온실(합성 1년 자료)의 겨울 작기 194일을 같은 날씨로 두 번 돌려 견준 예시입니다. 실제 농가의 성과가 아닙니다.</p></article>
+        <article class="s-num leaf"><b>-72 %</b><span>비용 (냉방 포함)</span><p>작물에 필요한 만큼만 데우고 습도는 환기로 맞추면, 견본의 '그때 운영'(합성 규칙)보다 난방을 크게 줄입니다. 실제 온실에서는 운영 방식에 따라 폭이 달라집니다.</p></article>
+        <article class="s-num berry"><b id="s-moves">—</b><span>움직일 때마다 남긴 이유</span><p>위 하루에서 창이나 커튼이 움직일 때마다 왜 그랬는지 한 줄씩 적었습니다.</p></article>
+      </div>
+    </section>
+
+    <section id="compare">
+      <h2>같은 온실 · 같은 날씨 — 그때와 재배맨 (견본)</h2>
+      <p class="s-lead">견본 온실의 합성 1년 자료로 겨울 작기(194일)를 다시 그린 뒤, 같은 날씨에서 제어 규칙만 바꿔 견줬습니다. 숫자는 시연용 예시입니다.</p>
+      <div class="s-tablewrap"><table class="s-table">
+        <thead><tr><th></th><th>그때 운영 (합성) → 재배맨</th></tr></thead>
+        <tbody>
+          <tr><th>목표 온도에 머문 시간</th><td><b>372 → 1,385시간</b></td></tr>
+          <tr><th>비용 (냉방 포함)</th><td><b>-72 %</b> <span>390만 → 109만 원</span></td></tr>
+          <tr><th>곰팡이 위험 시간</th><td>17 → 14시간</td></tr>
+          <tr><th>습도 90 % 이상</th><td>51 → 41시간</td></tr>
+          <tr><th>30 °C 넘은 시간</th><td>156 → 15시간</td></tr>
+          <tr><th>천창 움직임</th><td>-83 %</td></tr>
+        </tbody></table></div>
+      <p class="s-note">같은 모델 안의 비교이고, 곰팡이 · 습도는 크기보다 방향으로 읽습니다. 실제 온실에 쓰려면 그 온실의 기록으로 먼저 재현해야 합니다.</p>
+    </section>
+    <section id="urgent">
+      <h2>급할 때는 이렇게</h2>
+      <p class="s-lead">바깥 날씨가 험하거나 안에서 문제가 생긴 날을 골라 보세요. 같은 규칙 엔진으로 그 하루를 돌린 결과입니다.</p>
+      <div class="u-pick" id="u-pick" role="tablist" aria-label="상황 고르기"></div>
+      <div class="u-box">
+        <div class="u-pic" id="u-pic"><svg id="u-svg" viewBox="0 40 760 520" preserveAspectRatio="xMidYMax meet" role="img" aria-label="고른 상황의 온실 단면"></svg></div>
+        <div class="u-side">
+          <div class="s-clock"><b id="u-time">00:00</b><span id="u-wx">—</span></div>
+          <h3 id="u-title">—</h3>
+          <p id="u-body">—</p>
+          <ol class="u-log" id="u-log"></ol>
+          <input type="range" id="u-scrub" min="0" max="1439" step="1" value="0" aria-label="시각 옮기기">
+        </div>
+      </div>
+    </section>
+
+    <section id="steps">
+      <h2>급해지기 전에, 한 단씩</h2>
+      <p class="s-lead">한계에 닿아서야 크게 움직이지 않습니다. 바람 · 더위 · 추위 · 습기마다 낮은 단에서 먼저 조금씩 대응합니다.</p>
+      <div class="s-lads" id="s-lads"></div>
+      <p class="s-ladnote" id="s-ladnote"></p>
+    </section>
+
+    <section id="calc">
+      <h2>어떻게 계산했나</h2>
+      <p class="s-lead">어떤 자료로, 어떤 식으로 구했는지 한 줄씩 적었습니다.</p>
+      <div class="s-calc">
+        <article><h3>먼저 그 해를 재현</h3><p>그 해의 바깥 날씨(기상청 관측과 대조)와 기록된 장치를 넣어 온실 안을 다시 계산하고, 잰 값과 견줍니다. 맞는 만큼만 그 위에서 제어를 견줍니다.</p></article>
+        <article><h3>온실의 하루</h3><p>1분마다 열과 수증기가 들고 나는 양을 더하고 빼는 수지식으로 계산합니다. 들어오는 열(햇빛 · FCU · 열풍기 · 바닥)에서 나가는 열(유리 · 환기)을 빼 온도를, 증산에서 환기 · 결로를 빼 습도를 구합니다.</p></article>
+        <article><h3>재배맨이었다면</h3><p>같은 날씨, 같은 온실 식에 제어 규칙만 바꿔 넣어 다시 계산했습니다. 차이는 규칙에서만 나옵니다.</p></article>
+        <article><h3>공기 흐름</h3><p>공기의 운동량 · 질량 · 열 보존식(나비에-스토크스, 따뜻한 공기가 뜨는 부력 포함)을 온실 단면 격자에서 풀었습니다.</p></article>
+        <article><h3>미리 계산해 둔 표</h3><p>실시간으로 풀지 않습니다. 창 열림 · 바람 · 안팎 온도를 바꾼 상황들을 미리 풀어 표로 만들고, 화면은 지금 상황에 가까운 결과를 표에서 찾아 보여줍니다.</p></article>
+      </div>
+    </section>
+
+    <section id="check">
+      <h2>어떻게 확인했나 — 검증과 비교 시험</h2>
+      <p class="s-lead">모든 방법은 둘 이상을 같은 시험 · 같은 잣대로 견줬습니다.</p>
+      <div class="s-calc">
+        <article><h3>재현은 측정의 폭 안</h3><p>온도 오차 ±2.0 ~ 2.5 °C. 같은 온실 안 센서 두 개끼리도 ±2.75 °C 다릅니다 — 공개 연구 모델(GreenLight)은 ±1.7 ~ 2.0 °C.</p></article>
+        <article><h3>공기 흐름 풀이 검증</h3><p>정답이 알려진 표준 문제(옆벽을 데운 정사각형 공간, de Vahl Davis 1983)에서 우리 풀이가 정답과 3 % 안.</p></article>
+        <article><h3>설정 38가지를 한꺼번에</h3><p>난방 · 냉수 선, 습기 빼기, 커튼 틈, 밤 환기, 잎 따기를 섞어 두 해에 돌리고, 돈 · 맞는 온도 · 곰팡이를 함께 놓아 가장 나은 줄(파레토 앞줄)을 찾았습니다. 지금 설정이 그 위에 있습니다.</p></article>
+        <article><h3>사진 모델 비교</h3><p>공개 딸기 사진의 같은 시험 사진으로 열매 찾기: 학습한 YOLO11n F1 0.87 · RT-DETR 0.85 · 학습 없는 SAM3 0.57 · Florence-2 0.34. 팀원 모델도 같은 시험에 한 줄씩 붙습니다.</p></article>
+      </div>
+    </section>
+    <section id="how">
+      <h2>어떻게 움직이나</h2>
+      <ol class="s-steps">
+        <li class="c1"><b>잰다</b><span>안팎 온도 · 습도, 바람, 비, 햇빛을 1분마다</span></li>
+        <li class="c2"><b>미리 본다</b><span>기상청 예보로 앞 2시간을 돌려 보고, 30 · 60분 뒤를 예측</span></li>
+        <li class="c3"><b>판단한다</b><span>환경 · 뿌리 쪽 · 생육 속도를 좋음 / 주의 / 조치로</span></li>
+        <li class="c4"><b>움직인다</b><span>상식 규칙으로만, 현장에 있는 자리로만</span></li>
+        <li class="c5"><b>알린다</b><span>사람 손이 필요한 것만 '내가 할 일'로</span></li>
+      </ol>
+    </section>
+
+    <section id="learn">
+      <h2>눌러 보고, 그림으로 보고, 주마다 확인합니다</h2>
+      <p class="s-lead">온실에서 직접 해 보기 어려운 것을 화면에서 먼저 해 봅니다. 숫자는 두 해 기록에 맞춘 모델이 내고, 공기가 흐르는 모양은 온실 단면 계산이 그립니다.</p>
+      <div class="s-grid3">
+        <article class="s-num sky"><b>1시간 뒤 미리 보기</b><span>내가 바꾸면 1시간 뒤는?</span><p>천창 · 커튼 · 냉난방기 · 포그 · 유동팬과 바깥 날씨를 눌러 바꾸면, 60분 뒤 온도 · 습도를 규칙대로 둔 경우와 견줍니다. 예: 추운 밤(1월 10일 02:30)에 천창을 반쯤 열면 온도 −1.1 °C, 난방으로 지키려면 +22.4 kWh.</p></article>
+        <article class="s-num leaf"><b>단면 그림</b><span>공기 흐름 · 잎 마름 · 결로</span><p>공기가 어디로 흐르는지, 잎이 마르는 정도(VPD), 물이 맺히기까지 남은 온도(결로 여유)를 같은 그림에서 바꿔 봅니다. 미리 계산한 5,176가지 상황에서 불러 그리고, 따로 계산한 상황과 견주면 온도로 0.27 °C 차이입니다.</p></article>
+        <article class="s-num berry"><b>생육 흐름</b><span>주마다 좋음 · 보통 · 주의</span><p>고정 카메라 사진에서 잎 면적 · 꽃 · 열매 수를 주마다 뽑아 흐름 신호와 할 일 한 줄을 냅니다. 잎 면적은 심고 3주 205 m²에서 11주 511 m²로 2.5배가 됐습니다.</p></article>
+      </div>
+    </section>
+
+    <section id="app">
+      <h2>앱은 이렇게 생겼습니다</h2>
+      <p class="s-lead">켜면 지금 온실이 괜찮은지, 내가 할 일이 있는지가 먼저 보입니다. 아래는 그림이 아니라 지금 돌아가는 화면입니다.</p>
+      <div class="a-frames">
+        <a class="a-dev a-lap" href="onsil.html#now" aria-label="운영 웹 열기"><span class="a-screen"><iframe src="onsil.html#now" loading="lazy" tabindex="-1" title="운영 웹 미리 보기"></iframe></span><em>운영 웹 — PC · 태블릿</em></a>
+        <a class="a-dev a-phone" href="farm_app.html" aria-label="운영 앱 열기"><span class="a-screen"><iframe src="farm_app.html" loading="lazy" tabindex="-1" title="운영 앱 미리 보기"></iframe></span><em>운영 앱 — 휴대폰</em></a>
+      </div>
+    </section>
+
+    <section class="s-end">
+      <h2>매일 이 일을 대신합니다</h2>
+      <p>지금 온실이 괜찮은지, 내가 할 일이 있는지, 왜 그렇게 움직였는지 — 켜면 바로 보입니다.</p>
+      <a class="s-cta" href="onsil.html#now">운영 웹 열기</a><a class="s-cta ghost" href="farm_app.html">운영 앱 열기</a>
+      <p class="s-foot">실제 장치에 연결하기 전의 가상 온실입니다. 숫자는 같은 모델 안의 비교이고, 습도와 곰팡이는 크기가 아니라 방향으로 읽습니다.</p>
+    </section>
+  </main>
+
+  <script src="ml_core.js?v=1.1.0"></script>
+  <script src="sim.js?v=2.31.0"></script>
+  <script src="scene.js?v=1.0.1"></script>
+  <script src="site.js?v=1.6.4"></script>
+</body>
+</html>

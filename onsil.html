@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>재배맨 · 온실 관리</title>
+  <script>if (window.top !== window) document.documentElement.classList.add("in-frame");</script>
+  <link rel="stylesheet" href="zb_seg.css?v=1.2.0">
+  <link rel="stylesheet" href="onsil.css?v=2.61.9">
+  <link rel="stylesheet" href="theme_dojo.css?v=1.0.4">  
+  <script>if (/[?&]theme=off/.test(location.search)) document.documentElement.classList.add("theme-off");</script>
+</head>
+<body class="onsil" id="onsil">
+  <header class="top">
+    <a class="brand" href="site.html" title="소개 사이트로">재배맨</a><small class="srcsw"><button type="button" id="on-src">받은 기록</button></small>
+    <nav class="tabs" aria-label="화면">
+      <a href="#now" data-group="now">온실</a>
+      <a href="#growth" data-group="crop">작물</a>
+      <a href="#energy" data-group="result">성과</a>
+      <a href="#prep" data-group="more">더보기</a>
+    </nav>
+    <nav class="zb-seg" aria-label="재배맨 화면"><a href="site.html" title="소개 — 재배맨 전체 안내 (처음 화면)">소개</a><a href="onsil.html#now" title="운영 웹 — PC · 태블릿에서 보는 관리 화면" aria-current="page">운영 웹</a><a href="farm_app.html" title="운영 앱 — 농가가 휴대폰으로 보는 화면">운영 앱</a></nav>
+    <div class="right">
+      <span id="on-day">불러오는 중…</span>
+      <span class="clockbox" id="on-clockbox"><span class="clock" id="on-clock">—</span>
+        <span class="steps"><button type="button" data-step="-30" aria-label="30분 앞">◀</button><button type="button" data-step="now">지금</button><button type="button" data-step="30" aria-label="30분 뒤">▶</button></span></span>
+    </div>
+  </header>
+
+  <main class="page">
+    <nav class="subtabs" id="on-sub" aria-label="묶음 안 화면" hidden></nav>
+    <section class="tab" data-pane="now" id="pane-now"></section>
+    <section class="tab" data-pane="intro" id="pane-intro"></section>
+    <section class="tab" data-pane="energy" id="pane-energy"></section>
+    <section class="tab" data-pane="climate" id="pane-climate"></section>
+    <section class="tab" data-pane="growth" id="pane-growth"></section>
+    <section class="tab" data-pane="devices" id="pane-devices">
+      <div class="dev-grid">
+        <div class="stage">
+          <details class="fold dev-help" open><summary>처음이면 — 보는 순서와 설명</summary><div id="on-guide"></div></details>
+          <div class="daybar" aria-label="어떤 하루를 볼까">
+            <div class="dg on" data-daygroup="today"><span class="dl">매일의 온실</span><button type="button" class="daybtn" data-daymode="today">금일 예보</button></div>
+            <div class="dg" data-daygroup="date"><span class="dl">지난 날 · 실제 날씨</span><select id="on-y" class="daypick" aria-label="연도"></select><select id="on-m" class="daypick" aria-label="월"></select><select id="on-d" class="daypick" aria-label="일"></select></div>
+            <div class="dg scenes" data-daygroup="scene"><span class="dl">시연 장면</span><button type="button" class="scenebtn" data-scene="night">추운 밤 <small>1/10 02:30</small></button><button type="button" class="scenebtn" data-scene="day">따뜻한 낮 <small>10/20 13:00</small></button><button type="button" class="scenebtn" data-scene="crop">작물</button></div>
+            <div class="daychip" id="on-daychip" aria-live="polite"></div>
+          </div>
+          <div class="nowhead" id="on-nowhead" aria-live="polite"></div>
+          <div id="on-wifctl"></div>
+          <div class="picwrap">
+            <canvas class="flowpic" id="on-flow" hidden aria-label="온실 단면 — 공기 흐름·온도·습도 (24 m CFD 축소 모델, 가정)"></canvas>
+            <div class="pic" id="on-stage"><p class="empty">계산 중… (오늘 예보 하루를 엔진으로 돌림)</p></div>
+          </div>
+          <div class="photopic" id="on-photo" hidden></div>
+          <p class="flowsay" id="on-flowsay" hidden></p>
+          <p class="flowcap">단면 = 내부 사진 구조 · 공기 흐름은 24 m 단면 CFD 축소 모델 (가정) · 번호를 누르면 그 장치</p>
+          <div class="playbar">
+            <button type="button" class="playbtn" data-play="1">▶ 하루 돌려 보기</button>
+            <span class="pseg" role="group" aria-label="그림"><button type="button" data-view="flow" class="on">공기 흐름</button><button type="button" data-view="temp">온도</button><button type="button" data-view="rh">습도</button><button type="button" data-view="vpd" title="VPD = 잎이 물을 내뿜기 쉬운 정도. 0.5 ~ 1.2 kPa가 알맞음">잎 마름(VPD)</button><button type="button" data-view="dew" title="공기 온도가 이슬점보다 얼마나 높은가. 1.5 °C 아래면 찬 면에 물이 맺히기 쉬움">결로 여유</button><button type="button" data-view="all">한 장에</button></span>
+            <input type="range" id="on-scrub" min="0" max="1439" step="1" value="0" aria-label="시각 옮기기">
+            <details class="fold viewset"><summary>보기 설정</summary><div class="viewset-in">
+            <span class="pseg" role="group" aria-label="격자"><button type="button" data-grid="1">격자</button></span>
+            <span class="pseg" role="group" aria-label="바깥과 닿는 옆벽" id="on-wall" hidden title="현장 답(11/13): 바깥과 닿는 유리벽은 서쪽 = 그림 왼쪽. 다른 경우도 비교해 볼 수 있게 둡니다"><button type="button" data-wall="none">옆벽 칸막이</button><button type="button" data-wall="left" class="on">왼쪽(서쪽)이 바깥</button><button type="button" data-wall="right">오른쪽이 바깥</button></span>
+            <span class="pseg" role="group" aria-label="단위"><button type="button" data-unit="1" class="on">1분</button><button type="button" data-unit="3">3분</button><button type="button" data-unit="5">5분</button></span>
+            <span class="pseg" role="group" aria-label="속도"><button type="button" data-speed="500">느리게</button><button type="button" data-speed="150" class="on">보통</button><button type="button" data-speed="50">빠르게</button></span>
+            <span class="pdur" id="on-dur"></span>
+            </div></details>
+          </div>
+          <div id="on-wif" aria-live="polite"></div>
+          <div class="nowcards" id="on-nowcards" aria-live="polite"></div>
+          <div class="chips" id="on-chips"></div>
+          <div class="nowmore" id="on-nowmore"></div>
+        </div>
+        <aside class="panel" id="on-panel" aria-live="polite"></aside>
+      </div>
+      <div class="wxbar" id="on-wx" aria-live="polite"></div>
+      <div class="ticker" id="on-ticker" aria-live="polite"></div>
+      <nav class="devtabs" aria-label="아래에서 볼 것"><button type="button" data-dtab="day" class="on">하루 흐름</button><button type="button" data-dtab="log">운영 기록</button><button type="button" data-dtab="cmd">명령 · 결과</button><button type="button" data-dtab="etc">돌아보기 · 재료</button></nav>
+      <div class="review" id="on-review" aria-live="polite"></div>
+      <div class="matbar" id="on-mat"></div>
+      <div class="dayline" id="on-dayline" aria-label="하루 이력 — 온도와 장치"></div>
+      <details class="history" open><summary>운영 기록 <span class="muted">— 변화(무엇을 · 왜) · 30분마다 정상 점검 · 주의 (누르면 그 시각으로)</span></summary>
+        <div class="histbar"><span class="pseg" role="group" aria-label="기록 고르기"><button type="button" data-hist="all" class="on">전체</button><button type="button" data-hist="change">변화</button><button type="button" data-hist="check">점검</button><button type="button" data-hist="warn">주의</button></span><span id="on-histsum" class="histsum"></span></div>
+        <ol id="on-history"></ol></details>
+<details class="history cmdlog" open><summary>명령 · 결과 <span class="muted">— 재배맨이 보낸 명령을 노드가 받아 끝냈나 · 고장 코드 (가상 장치, 누르면 그 시각으로)</span></summary>
+<div id="on-cmdwhat"></div>
+<div class="histbar"><label class="muted" for="on-fault">가상 고장 넣기</label><select id="on-fault" aria-label="가상 고장 넣기"></select><label class="muted" style="margin-left:10px"><input type="checkbox" id="on-appr"> 큰 움직임은 승인 받기</label><label class="muted" style="margin-left:10px" title="등유 열풍기가 없는 온실이면 켭니다 — 밤 온도를 FCU 온수만으로 받친다고 보고 하루를 다시 계산합니다"><input type="checkbox" id="on-noheater"> 보조 열풍기 없음</label><span class="histsum" id="on-cmdsum"></span></div>
+<ol id="on-cmds"></ol>
+<details class="ftable"><summary>고장 코드 표 — 노드 · 서버 · 화면 · 알림이 같은 코드를 씀</summary><div id="on-faults"></div></details></details>
+      <div class="prep-strip" id="on-prep" aria-label="1시간 대비"></div>
+    </section>
+    <section class="tab" data-pane="prep" id="pane-prep"></section>
+    <section class="tab" data-pane="map" id="pane-map"></section>
+    <section class="tab" data-pane="check" id="pane-check"></section>
+    <section class="tab" data-pane="more" id="pane-more"></section>
+  </main>
+
+  <script src="data_source.js?v=1.1.0"></script>
+  <script src="prep_plan.js?v=1.0.0"></script>
+  <script src="ml_core.js?v=1.1.0"></script>
+  <script src="sim.js?v=2.31.0"></script>
+  <script src="sim_flow.js?v=1.16.3"></script>
+  <script src="scene.js?v=1.0.1"></script>
+  <script src="photo_analyze.js?v=1.2.0"></script>
+  <script src="growth_eval.js?v=1.0.0"></script>
+  <script src="onsil.js?v=2.87.7"></script>
+<script>  /* 11/25: 휴대폰 · 태블릿에서 머리띠는 탭 줄만 위에 남게 (위 두 줄은 내리면 올라감) */
+(function () {
+  var top = document.querySelector(".top"), tabs = top && top.querySelector(".tabs");
+  if (!top || !tabs) return;
+  function fit() { top.style.top = innerWidth <= 960 ? -(tabs.offsetTop) + "px" : ""; }
+  addEventListener("resize", fit); addEventListener("load", fit); new ResizeObserver(fit).observe(top); fit();
+})();
+</script>
+</body>
+</html>

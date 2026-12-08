@@ -1,0 +1,46 @@
+{
+  "schema": "forecast_rules/1",
+  "note": "예보 알림과 '예측-실제 어긋남' 경보 기준. 서버(server/app/forecast.py)와 화면(ml_core.js)이 이 파일 하나를 같이 읽습니다. 농가 사정에 맞게 숫자만 바꾸면 됩니다.",
+  "horizon_min": 60,
+  "rules": [
+    {
+      "id": "rh_high",
+      "target": "rh",
+      "op": ">=",
+      "enter": 90,
+      "exit": 87,
+      "title": "습도 상승 예상",
+      "text": "1시간 안에 습도가 {pred} %까지 오를 것 같습니다 (지금 {now} %). 결로·잿빛곰팡이 위험이 커집니다 — 미리 환기하거나 난방을 조금 올려 습기를 빼 주세요.",
+      "basis": "습도 90 % 이상 시간 = 결로·병해 위험 지표 (재연·대시보드와 같은 기준)"
+    },
+    {
+      "id": "cold",
+      "target": "t",
+      "op": "<=",
+      "enter": 5,
+      "exit": 6,
+      "title": "냉해 위험",
+      "text": "1시간 안에 온도가 {pred} °C까지 내려갈 것 같습니다 (지금 {now} °C). 보온커튼을 치고 난방이 도는지 확인하세요.",
+      "basis": "야간 최저 5 ℃ (data/research/conditions.csv, 전 단계)"
+    },
+    {
+      "id": "hot",
+      "target": "t",
+      "op": ">=",
+      "enter": 32,
+      "exit": 30,
+      "title": "고온 예상",
+      "text": "1시간 안에 온도가 {pred} °C까지 오를 것 같습니다 (지금 {now} °C). 차광막을 치고 천창을 미리 여세요.",
+      "basis": "가정값 (현장 확인 전) — 주간 목표 20~23 ℃보다 크게 높음"
+    }
+  ],
+  "gap": {
+    "horizon_min": 30,
+    "window_min": 30,
+    "min_checks": 10,
+    "open_share": 0.7,
+    "close_share": 0.3,
+    "title": "예측과 실제가 계속 어긋남",
+    "text": "{target_ko}가 30분 전 예측과 계속 다릅니다 (예측 {pred}, 실제 {actual}). 센서가 햇빛·물에 닿았는지, 창·난방이 평소와 다르게 움직이는지 확인하세요. 확인 전까지 이 항목의 예보 알림은 쉽니다."
+  }
+}

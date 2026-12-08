@@ -1,0 +1,567 @@
+{
+  "schema": "greenhouse_business_assumptions.v1",
+  "updated_on": "2026-10-31",
+  "currency": "KRW",
+  "basis_labels": {
+    "sourced": "공개 출처 수치",
+    "derived": "공개 수치로 계산한 추정",
+    "unofficial": "비공식(2차) 출처, 원자료 확인 필요",
+    "quote_needed": "가정값, 견적·공고 확인 필요",
+    "assumption": "모델 가정",
+    "our_pricing": "우리 서비스 가격(사업 결정 필요)"
+  },
+  "groups": [
+    {
+      "id": "energy",
+      "name": "에너지 가격"
+    },
+    {
+      "id": "capex",
+      "name": "설비 단가"
+    },
+    {
+      "id": "finance",
+      "name": "금융·지원"
+    },
+    {
+      "id": "crop",
+      "name": "작물 소득"
+    },
+    {
+      "id": "service",
+      "name": "우리 서비스 가격"
+    }
+  ],
+  "items": [
+    {
+      "id": "elec_price",
+      "group": "energy",
+      "label": "계통 전기요금(농사용)",
+      "value": 65.9,
+      "unit": "원/kWh",
+      "min": 50,
+      "max": 120,
+      "step": 1,
+      "basis": "sourced",
+      "note": "농사용(을) 저압 전력량요금 65.9원/kWh (2025-04-01 시행 요금표, 기본요금 1,150원/kW 별도). 고압은 봄·가을 66.6, 여름·겨울 68.6. 기본요금·연료비조정액은 계약 전력에 따라 추가",
+      "sources": [
+        {
+          "title": "한국전력 전기요금표(농사용)",
+          "url": "https://cyber.kepco.co.kr/ckepco/front/jsp/CY/E/E/CYEEHP00105.jsp"
+        },
+        {
+          "title": "공공요금 거래가격 표(2025-04-01 시행)",
+          "url": "https://data.cmpi.or.kr/program/board/2025.04.01%20%EC%8B%9C%ED%96%89.pdf"
+        }
+      ]
+    },
+    {
+      "id": "smp",
+      "group": "energy",
+      "label": "역송 전력 판매가(SMP)",
+      "value": 112.73,
+      "unit": "원/kWh",
+      "min": 70,
+      "max": 160,
+      "step": 1,
+      "basis": "sourced",
+      "note": "2025년 육지 SMP 연평균 112.73원/kWh (월별 90.4~125.5). REC 수입은 넣지 않음",
+      "sources": [
+        {
+          "title": "전력거래소 연도별 SMP",
+          "url": "https://www.kpx.or.kr/smpYearly.es?mid=a10606080400&device=pc"
+        }
+      ]
+    },
+    {
+      "id": "oil_price",
+      "group": "energy",
+      "label": "면세 등유 가격(관행 난방 비교용)",
+      "value": 1112,
+      "unit": "원/L",
+      "min": 700,
+      "max": 1600,
+      "step": 10,
+      "basis": "unofficial",
+      "note": "농식품부 원예시설 난방유 지원 기준가격 등유 1,112원/L(2026년 추경 기준). 농협 면세유는 시장가보다 L당 약 27원 낮음. 실제 공급가는 농협 공지로 확인",
+      "sources": [
+        {
+          "title": "농민신문 2026-04-27 면세유 구입비 지원",
+          "url": "https://www.nongmin.com/article/20260427500065"
+        }
+      ]
+    },
+    {
+      "id": "oil_kwh_per_l",
+      "group": "energy",
+      "label": "등유 발열량",
+      "value": 9.8,
+      "unit": "kWh/L",
+      "min": 9.0,
+      "max": 10.5,
+      "step": 0.1,
+      "basis": "assumption",
+      "note": "약 8,500~8,800 kcal/L. 에너지법 시행규칙 열량환산기준으로 확인",
+      "sources": []
+    },
+    {
+      "id": "boiler_efficiency",
+      "group": "energy",
+      "label": "관행 보일러 효율",
+      "value": 0.85,
+      "unit": "-",
+      "min": 0.6,
+      "max": 0.95,
+      "step": 0.01,
+      "basis": "assumption",
+      "note": "온풍·온수 보일러 평균 효율 가정",
+      "sources": []
+    },
+    {
+      "id": "greenhouse_krw_m2",
+      "group": "capex",
+      "label": "온실 구조·피복(연동 비닐)",
+      "value": 200000,
+      "unit": "원/m²",
+      "min": 80000,
+      "max": 600000,
+      "step": 10000,
+      "basis": "quote_needed",
+      "note": "구조·피복·기초. 단동/연동/유리, 지역에 따라 크게 다름",
+      "sources": []
+    },
+    {
+      "id": "ict_control_krw",
+      "group": "capex",
+      "label": "환경제어·ICT 장비(동당)",
+      "value": 5000000,
+      "unit": "원/동(1,000 m²)",
+      "min": 3000000,
+      "max": 30000000,
+      "step": 500000,
+      "basis": "sourced",
+      "note": "지자체 공고의 간편형 ICT 스마트팜 구축 단가 동당 약 500만 원 내외. 복합 환경제어는 더 큼",
+      "sources": [
+        {
+          "title": "군산시 스마트팜 ICT 지원사업 공고(2025)",
+          "url": ""
+        }
+      ]
+    },
+    {
+      "id": "pv_krw_kw",
+      "group": "capex",
+      "label": "태양광 설치비",
+      "value": 1250000,
+      "unit": "원/kWp",
+      "min": 900000,
+      "max": 2000000,
+      "step": 50000,
+      "basis": "unofficial",
+      "note": "100 kW 규모 약 1.1억~1.4억 원(업체 정리). 소규모일수록 단가 높음",
+      "sources": [
+        {
+          "title": "태양광 사업 설치 비용(해줌)",
+          "url": "https://blog.haezoom.com/insight_rps_11/"
+        }
+      ]
+    },
+    {
+      "id": "pv_louver_factor",
+      "group": "capex",
+      "label": "루버형(영농형) 태양광 가산 배율",
+      "value": 1.6,
+      "unit": "배",
+      "min": 1.0,
+      "max": 2.5,
+      "step": 0.1,
+      "basis": "quote_needed",
+      "note": "구동 루버·지붕 일체 구조 가산 가정",
+      "sources": []
+    },
+    {
+      "id": "battery_krw_kwh",
+      "group": "capex",
+      "label": "ESS 설치비(PCS·외함·소방 포함)",
+      "value": 600000,
+      "unit": "원/kWh",
+      "min": 300000,
+      "max": 1000000,
+      "step": 10000,
+      "basis": "quote_needed",
+      "note": "2025년 정치형 배터리 팩 가격은 약 $70/kWh(팩만). 국내 소형 설치는 PCS·외함·시공·소방을 더한 견적 필요",
+      "sources": [
+        {
+          "title": "BNEF 배터리 팩 가격 2025(ESS News)",
+          "url": "https://www.ess-news.com/?p=7552"
+        }
+      ]
+    },
+    {
+      "id": "hp_ground_krw_kw",
+      "group": "capex",
+      "label": "지열 히트펌프(천공 포함)",
+      "value": 1800000,
+      "unit": "원/kW_th",
+      "min": 800000,
+      "max": 3000000,
+      "step": 50000,
+      "basis": "quote_needed",
+      "note": "천공·열교환기·히트펌프. 집단 온실단지(4 ha 이상)의 공동 기반시설은 국고 70%·지방비 30% 지원사업이 있음",
+      "sources": []
+    },
+    {
+      "id": "hp_seawater_krw_kw",
+      "group": "capex",
+      "label": "해수 히트펌프",
+      "value": 1500000,
+      "unit": "원/kW_th",
+      "min": 800000,
+      "max": 3000000,
+      "step": 50000,
+      "basis": "quote_needed",
+      "note": "취수·열교환기 포함 가정",
+      "sources": []
+    },
+    {
+      "id": "wind_krw_kw",
+      "group": "capex",
+      "label": "소형 풍력",
+      "value": 5000000,
+      "unit": "원/kW",
+      "min": 2500000,
+      "max": 9000000,
+      "step": 100000,
+      "basis": "quote_needed",
+      "note": "10 kW급 소형 풍력 가정",
+      "sources": []
+    },
+    {
+      "id": "hydro_krw_kw",
+      "group": "capex",
+      "label": "소수력",
+      "value": 6000000,
+      "unit": "원/kW",
+      "min": 3000000,
+      "max": 12000000,
+      "step": 100000,
+      "basis": "quote_needed",
+      "note": "하천 점용·인허가 비용 별도",
+      "sources": []
+    },
+    {
+      "id": "wave_krw_kw",
+      "group": "capex",
+      "label": "파력",
+      "value": 20000000,
+      "unit": "원/kW",
+      "min": 8000000,
+      "max": 40000000,
+      "step": 500000,
+      "basis": "quote_needed",
+      "note": "실증 단계 기술이라 단가 불확실성이 큼",
+      "sources": []
+    },
+    {
+      "id": "seasonal_krw_mwh",
+      "group": "capex",
+      "label": "계간 축열(지중 축열)",
+      "value": 2000000,
+      "unit": "원/MWh_th",
+      "min": 800000,
+      "max": 5000000,
+      "step": 100000,
+      "basis": "quote_needed",
+      "note": "천공 축열 용량당 가정",
+      "sources": []
+    },
+    {
+      "id": "thermal_misc_krw",
+      "group": "capex",
+      "label": "온수탱크·전기 열저장·배관(1,000 m²당)",
+      "value": 25000000,
+      "unit": "원",
+      "min": 10000000,
+      "max": 50000000,
+      "step": 1000000,
+      "basis": "quote_needed",
+      "note": "150 kWh_th 탱크, 20 kW 전기 히터, 배관",
+      "sources": []
+    },
+    {
+      "id": "boiler_krw",
+      "group": "capex",
+      "label": "관행 온풍·온수 보일러(1,000 m²당)",
+      "value": 20000000,
+      "unit": "원",
+      "min": 5000000,
+      "max": 60000000,
+      "step": 1000000,
+      "basis": "quote_needed",
+      "note": "관행형 비교용 보일러·연료탱크·배관",
+      "sources": []
+    },
+    {
+      "id": "tracker_krw_kw",
+      "group": "capex",
+      "label": "추적식 태양광(단축)",
+      "value": 1500000,
+      "unit": "원/kWp",
+      "min": 1000000,
+      "max": 2500000,
+      "step": 50000,
+      "basis": "quote_needed",
+      "note": "고정식 설치비에 구동부·기초를 더한 가정",
+      "sources": []
+    },
+    {
+      "id": "radiant_krw_m2",
+      "group": "capex",
+      "label": "복사 냉난방(베드 하부 배관)",
+      "value": 30000,
+      "unit": "원/m²",
+      "min": 10000,
+      "max": 80000,
+      "step": 1000,
+      "basis": "quote_needed",
+      "note": "재배 면적당 배관·순환펌프",
+      "sources": []
+    },
+    {
+      "id": "heat_recovery_krw",
+      "group": "capex",
+      "label": "환기 폐열 회수(1,000 m²당)",
+      "value": 25000000,
+      "unit": "원",
+      "min": 10000000,
+      "max": 60000000,
+      "step": 1000000,
+      "basis": "quote_needed",
+      "note": "공기-물 열교환기 30 kW_th와 송풍기",
+      "sources": []
+    },
+    {
+      "id": "smart_glass_krw_m2",
+      "group": "capex",
+      "label": "스마트 글라스(PDLC)",
+      "value": 200000,
+      "unit": "원/m²",
+      "min": 80000,
+      "max": 500000,
+      "step": 10000,
+      "basis": "quote_needed",
+      "note": "필름·구동 전원 포함 가정",
+      "sources": []
+    },
+    {
+      "id": "ro_krw_kw",
+      "group": "capex",
+      "label": "해수 담수화(RO)",
+      "value": 10000000,
+      "unit": "원/kW",
+      "min": 4000000,
+      "max": 25000000,
+      "step": 500000,
+      "basis": "quote_needed",
+      "note": "소형 해수 RO, 전력 kW 기준(약 0.25 m³/kWh)",
+      "sources": []
+    },
+    {
+      "id": "grid_extension_krw",
+      "group": "capex",
+      "label": "계통 연장 공사(산간 기본형)",
+      "value": 60000000,
+      "unit": "원",
+      "min": 10000000,
+      "max": 200000000,
+      "step": 5000000,
+      "basis": "quote_needed",
+      "note": "배전선로 거리·고객 부담 기준에 따라 달라짐. 한전 상담 필요",
+      "sources": []
+    },
+    {
+      "id": "discount_rate",
+      "group": "finance",
+      "label": "할인율(자금 비용)",
+      "value": 0.045,
+      "unit": "-",
+      "min": 0.0,
+      "max": 0.1,
+      "step": 0.005,
+      "basis": "assumption",
+      "note": "정책자금·대출 금리로 바꿔 넣음",
+      "sources": []
+    },
+    {
+      "id": "om_rate",
+      "group": "finance",
+      "label": "에너지 설비 유지비(연, 투자비 대비)",
+      "value": 0.015,
+      "unit": "-",
+      "min": 0.0,
+      "max": 0.05,
+      "step": 0.005,
+      "basis": "assumption",
+      "note": "점검·소모품 가정",
+      "sources": []
+    },
+    {
+      "id": "subsidy_structure_pct",
+      "group": "finance",
+      "label": "온실·ICT 지원 비율",
+      "value": 0.0,
+      "unit": "-",
+      "min": 0.0,
+      "max": 0.8,
+      "step": 0.05,
+      "basis": "assumption",
+      "note": "기본값 0%. 스마트팜 온실 신축 공모는 국고 20%+지방비 30%(=50% 보조), 융자 30%, 자부담 20%. 공모 조건에 맞으면 0.5로 바꿔 계산",
+      "sources": []
+    },
+    {
+      "id": "subsidy_energy_pct",
+      "group": "finance",
+      "label": "에너지 설비 지원 비율",
+      "value": 0.0,
+      "unit": "-",
+      "min": 0.0,
+      "max": 0.8,
+      "step": 0.05,
+      "basis": "assumption",
+      "note": "기본값 0%. 스마트팜 ICT 융복합확산 '시설보급·에너지절감시설'은 국고 25%+지방비 30%(=55% 보조), 융자 25%, 자부담 20%. 온실 신축은 국고 20%+지방비 30%, 융자 30%, 자부담 20%. 공모 조건에 맞으면 0.55로 바꿔 계산",
+      "sources": [
+        {
+          "title": "정부24 스마트팜 ICT융복합확산(시설보급)",
+          "url": "https://www.gov.kr/portal/service/serviceInfo/425000000524"
+        },
+        {
+          "title": "농림사업정보 2025 스마트팜 ICT 융복합확산(온실신축)",
+          "url": "https://uni.agrix.go.kr/guide/lmxsrv/law/lawFullContent.do?SEQ=14773&SEQ_HISTORY=9093"
+        }
+      ]
+    },
+    {
+      "id": "horizon_years",
+      "group": "finance",
+      "label": "평가 기간",
+      "value": 15,
+      "unit": "년",
+      "min": 5,
+      "max": 25,
+      "step": 1,
+      "basis": "assumption",
+      "note": "배터리는 12년째에 교체한다고 봄",
+      "sources": []
+    },
+    {
+      "id": "income_seolhyang_strawberry",
+      "group": "crop",
+      "label": "딸기 촉성 소득(10a, 1기작)",
+      "value": 15000000,
+      "unit": "원/10a",
+      "min": 5000000,
+      "max": 30000000,
+      "step": 100000,
+      "basis": "sourced",
+      "note": "2024년 농산물소득조사: 딸기(시설, 수경) 10a당 소득 1,500만 원. 2025년 조사는 수경 1,642만, 토경 1,260만. 촉성 설향 토경 농가는 토경값을 쓸 수 있음",
+      "sources": [
+        {
+          "title": "농촌진흥청 2024년도 농산물소득조사 결과 보도자료",
+          "url": "https://www.rda.go.kr/board/board.do?mode=view&prgId=day_farmprmninfoEntry&dataNo=100000805467"
+        },
+        {
+          "title": "농사로 농산물소득정보",
+          "url": "https://www.nongsaro.go.kr/portal/ps/psb/psbf/agricultIncomeInfoLst.ps?menuId=PS65441"
+        }
+      ]
+    },
+    {
+      "id": "income_tomato",
+      "group": "crop",
+      "label": "토마토 시설 수경 소득(10a, 1기작)",
+      "value": 17640000,
+      "unit": "원/10a",
+      "min": 5000000,
+      "max": 40000000,
+      "step": 100000,
+      "basis": "sourced",
+      "note": "2024년 농산물소득조사: 토마토(시설, 수경) 10a당 소득 1,764만 원(시설작목 1위)",
+      "sources": [
+        {
+          "title": "농촌진흥청 2024년도 농산물소득조사 결과 보도자료",
+          "url": "https://www.rda.go.kr/board/board.do?mode=view&prgId=day_farmprmninfoEntry&dataNo=100000805467"
+        }
+      ]
+    },
+    {
+      "id": "income_oriental_melon",
+      "group": "crop",
+      "label": "참외 시설 소득(10a, 1기작)",
+      "value": 8500000,
+      "unit": "원/10a",
+      "min": 3000000,
+      "max": 25000000,
+      "step": 100000,
+      "basis": "assumption",
+      "note": "시설 참외 평균 소득 가정값(촉성·반촉성). 농사로 농산물소득자료집으로 확인·갱신 필요",
+      "sources": [
+        {
+          "title": "농사로 농산물소득자료",
+          "url": "https://nongsaro.go.kr/portal/ps/psb/psbf/agricultIncomeInfoLst.ps"
+        }
+      ]
+    },
+    {
+      "id": "yield_change_pct",
+      "group": "crop",
+      "label": "수량 변화 가정",
+      "value": 0.0,
+      "unit": "-",
+      "min": -0.3,
+      "max": 0.3,
+      "step": 0.01,
+      "basis": "assumption",
+      "note": "근거 자료가 없으면 0. 수량 증가는 실측으로 확인되기 전에 주장하지 않음(설향 기획 v3.3 원칙)",
+      "sources": []
+    },
+    {
+      "id": "unserved_loss_krw_kwh",
+      "group": "crop",
+      "label": "전력 미공급·부하 차단 손실 환산",
+      "value": 0,
+      "unit": "원/kWh",
+      "min": 0,
+      "max": 3000,
+      "step": 50,
+      "basis": "assumption",
+      "note": "기본값 0(위험으로만 표시). 작물 피해를 금액으로 보고 싶을 때 입력",
+      "sources": []
+    },
+    {
+      "id": "diagnosis_fee_krw",
+      "group": "service",
+      "label": "지역 사업 진단 리포트(1회)",
+      "value": 3000000,
+      "unit": "원",
+      "min": 0,
+      "max": 20000000,
+      "step": 100000,
+      "basis": "our_pricing",
+      "note": "사업 시작 전 지역·작물·설비·사업성 리포트",
+      "sources": []
+    },
+    {
+      "id": "subscription_krw_month",
+      "group": "service",
+      "label": "운영 자동화 구독",
+      "value": 150000,
+      "unit": "원/월(1,000 m²)",
+      "min": 0,
+      "max": 1000000,
+      "step": 10000,
+      "basis": "our_pricing",
+      "note": "엔진·엣지·보고·알림. 면적에 비례",
+      "sources": []
+    }
+  ]
+}

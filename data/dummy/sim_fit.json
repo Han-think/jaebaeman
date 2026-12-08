@@ -1,0 +1,17 @@
+{
+ "schema": "jaebaeman.sim_fit.dummy.v1",
+ "source": "견본 온실 값 (data/public/sim_sample.json) — 어떤 온실의 기록에도 맞춘 값이 아님",
+ "days": 365,
+ "period": [
+  "2030-05-28",
+  "2031-05-27"
+ ],
+ "params": {
+  "transpDay": 5e-05,
+  "vaporCap": 10,
+  "transpVpdPow": 0.5,
+  "transpVpdRef": 3,
+  "coverCondMh": 60,
+  "maxVentAch": 15
+ }
+}
