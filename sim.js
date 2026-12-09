@@ -69,7 +69,8 @@
     centralKw: 60,
     centralDayOnC: null,
     centralDayOffC: null,
-    // 12/9: 가정 하루의 중앙 FCU 켜고 끄기 · 세기 (기본 = 딸기 온실 8 °C 켬 · 10 °C 끔 · 60 kW). 해외 작물 묶음은 sim_fit 에서 그 작물의 밤 목표로
+    centralFromBand: false,
+    // centralFromBand: 가정 하루의 중앙 FCU 선을 그 달 목표 범위 아래쪽에 맞춤 (해외 작물 묶음)   // 12/9: 가정 하루의 중앙 FCU 켜고 끄기 · 세기 (기본 = 딸기 온실 8 °C 켬 · 10 °C 끔 · 60 kW). 해외 작물 묶음은 sim_fit 에서 그 작물의 밤 목표로
     heaterSetC: -99,
     heaterKw: 80,
     // 기록 없는 열풍기(동당 2대, 연료 5 L/h): 설정 아래로 떨어지면 켜짐 — 기본은 끔, 기록에 맞춘 값이 있으면 켬
@@ -990,7 +991,13 @@
   }
   function simulate(sc) {
     applySeason(null);
-    const tg = TARGETS[sc.stage] || TARGETS["수확기"];
+    const tg = monthBand(sc.month) || TARGETS[sc.stage] || TARGETS["수확기"];
+    if (P.centralFromBand) {
+      P.centralOnC = tg.nightT[0];
+      P.centralOffC = tg.nightT[0] + 2;
+      P.centralDayOnC = tg.dayT[0];
+      P.centralDayOffC = tg.dayT[0] + 2;
+    }
     RUN.canopy = canopyOf(daysSincePlanting(sc.month || 1, 15));
     RUN.heatSeason = Math.min(...sc.temp) < 12;
     RUN.month = sc.month || 1;
@@ -1027,7 +1034,14 @@
   }
   let runs = null, scenario = null, cursor = 0, timer = null, source = "sim", mlModel = null, replayDates = [], replayRoot = null, replayDate = null;
   let flowRule = null, flowBase = null, view = "flow";
-  const bandFor = (month) => month >= 9 && month <= 10 ? TARGETS["생육촉진기"] || TARGETS["수확기"] : TARGETS["수확기"];
+  function monthBand(month) {
+    const ms = Object.keys(TARGETS).filter((k) => /^M\d\d$/.test(k)).map((k) => Number(k.slice(1)));
+    if (!ms.length || !month) return null;
+    const d = (m) => Math.min(Math.abs(m - month), 12 - Math.abs(m - month));
+    const best = ms.sort((a, b) => d(a) - d(b))[0];
+    return TARGETS[`M${String(best).padStart(2, "0")}`];
+  }
+  const bandFor = (month) => monthBand(month) || (month >= 9 && month <= 10 ? TARGETS["생육촉진기"] || TARGETS["수확기"] : TARGETS["수확기"]);
   async function getJson(url) {
     const r = await fetch(url, { cache: "no-store" });
     if (!r.ok) throw new Error(url);

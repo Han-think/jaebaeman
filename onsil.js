@@ -1595,10 +1595,10 @@
   function todayCrop() {
     const T = S.nowRun;
     if (!T) return "";
-    const ser = T.runs.rule.series, mid = ser.filter((x) => x.min >= 540 && x.min < 1020), night = ser.filter((x) => !x.day && (x.min < 360 || x.min >= 1260));
+    const ser = T.runs.rule.series, mid = ser.filter((x) => x.min >= 540 && x.min < 1020), nightH = (x) => x.min < 360 || x.min >= 1260, night0 = ser.filter((x) => !x.day && nightH(x)), night = night0.length ? night0 : ser.filter(nightH);
     if (!mid.length || !night.length) return "";
     const avg = (xs) => xs.reduce((q, x) => q + x.t, 0) / xs.length;
-    const dT = avg(mid), nT = avg(night), dB = mid[0].band.t, nB = night[0].band.t, wetH = ser.filter((x) => x.rh >= 90).length / 60;
+    const dT = avg(mid), nT = avg(night), dB = mid[0].band.t, nB = night0.length ? night[0].band.t : (root.SimPage && root.SimPage.bandFor && S.today && S.today.sc && root.SimPage.bandFor(S.today.sc.month) || {}).nightT || night[0].band.t, wetH = ser.filter((x) => x.rh >= 90).length / 60;
     let run = 0, hold = 0, mold = 0;
     for (const x of ser) {
       if (x.rh >= 90) {

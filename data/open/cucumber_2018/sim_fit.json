@@ -26,7 +26,8 @@
   "centralOffC": 20.9,
   "centralKw": 11,
   "centralDayOnC": 23.0,
-  "centralDayOffC": 25.0
+  "centralDayOffC": 25.0,
+  "centralFromBand": true
  },
- "central_note": "12/9: 가정 하루(예보)의 중앙 FCU — 그 작물의 밤 · 낮 목표 아래쪽 선에서 켜고 +2 °C에서 끔, 세기 = 맞춘 난방 크기"
+ "central_note": "12/10: 가정 하루(예보)의 중앙 FCU — 그 달 목표 범위(M 줄)의 밤 · 낮 아래쪽 선에서 켜고 +2 °C에서 끔, 세기 = 맞춘 난방 크기"
 }
